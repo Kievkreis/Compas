@@ -150,7 +150,7 @@ input.in[type=number]::-webkit-outer-spin-button,input.in[type=number]::-webkit-
 .card-h h2{margin:0;font-size:16px;line-height:1.2;font-weight:900;display:flex;align-items:center;gap:8px}
 .ibtn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;border:0;background:transparent;color:var(--dp60)}
 .ibtn:hover,.ibtn[aria-expanded="true"]{background:var(--bg);color:var(--dp)}
-.about{margin:-4px 0 0;font-size:12px;line-height:17px;color:var(--dp80);max-width:80ch;background:var(--soft);border-radius:8px;padding:10px 12px}
+.about{margin:-8px 0 0;font-size:12px;line-height:17px;color:var(--dp80);max-width:80ch}
 .dsp{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dp80)}
 .dsp button{height:26px;padding:0 10px;border-radius:6px;border:0;background:var(--blue10);color:var(--dp);font-size:12px;font-weight:500}
 .dsp button[aria-pressed="true"]{background:var(--dp);color:#fff;font-weight:600}
@@ -377,9 +377,9 @@ svg.shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
     <div class="cols">
       <section class="card" id="card-sup">
         <div class="card-h">
-          <h2>Supply funnel <button class="ibtn" aria-expanded="false" aria-controls="about-sup" aria-label="About the supply funnel"><svg class="ic"><use href="#i-info"/></svg></button></h2>
+          <h2>Supply funnel</h2>
         </div>
-        <p class="about" id="about-sup" hidden>Ad requests on the deal's ad units, through the initial validation and the policy, consent and IVT checks, to valid opportunities for demand. Then the impressions that reached deal matching for this deal and passed it.</p>
+        <p class="about" id="about-sup">Ad requests on the deal's ad units, through the initial validation and the policy, consent and IVT checks, to valid opportunities for demand. Then the impressions that reached deal matching for this deal and passed it.</p>
         <div class="kp" id="kp-sup"></div>
         <div class="fn sup" id="fn-sup"></div>
         <p class="fnote"><svg class="ic"><use href="#i-info"/></svg>Phase A counts belong to the deal's ad units and are shared with every other deal on them. Do not add them up across deals.</p>
@@ -388,11 +388,11 @@ svg.shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 
       <section class="card" id="card-dem">
         <div class="card-h">
-          <h2>Demand funnel <button class="ibtn" aria-expanded="false" aria-controls="about-dem" aria-label="About the demand funnel"><svg class="ic"><use href="#i-info"/></svg></button></h2>
+          <h2>Demand funnel</h2>
           <div class="dsp" role="group" aria-label="DSP"><span data-tt="DSP|Demand-side platform: a buyer that bids on the impression.">DSP</span><button aria-pressed="true" data-tt="All DSPs|Demand numbers for every DSP on this deal, added together.">All DSPs</button><button aria-pressed="false" data-tt="OZ Internal Bidder DSP|Demand numbers for this DSP only.|It is the only DSP on this deal, so they match All DSPs.">OZ Internal Bidder DSP</button></div>
         </div>
+        <p class="about" id="about-dem">Starts where the supply funnel ends: impressions that passed deal matching. Then the bid requests sent to the deal's DSPs, their bid responses, HX auction wins and rendered impressions.</p>
         <p class="dspnote" id="dspnote" hidden><svg class="ic"><use href="#i-info"/></svg><span>Showing <b>OZ Internal Bidder DSP</b> only. It is the only DSP on this deal, so the numbers are the same as for All DSPs.</span></p>
-        <p class="about" id="about-dem" hidden>Starts where the supply funnel ends: impressions that passed deal matching. Then the bid requests sent to the deal's DSPs, their bid responses, HX auction wins and rendered impressions.</p>
         <div class="kp" id="kp-dem"></div>
         <div class="fn dem" id="fn-dem"></div>
         <p class="fnote"><svg class="ic"><use href="#i-info"/></svg>Phase C counts are per DSP: an impression sent to several DSPs is one bid request for each of them.</p>
