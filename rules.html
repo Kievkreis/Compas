@@ -60,8 +60,9 @@ h2{margin:0;font-size:16px;line-height:20px;font-weight:900}
 .tabs{display:flex;gap:24px;border-bottom:1px solid var(--dp10)}
 .tabs button{padding:0 0 10px;border:0;background:none;font-size:14px;font-weight:500;color:var(--dp80);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected="true"]{color:var(--dp);font-weight:700;border-color:var(--purple)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--dp20);background:var(--surface);font-size:12px;font-weight:700;white-space:nowrap}
-.btn:hover{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--purple);background:var(--surface);color:var(--purple);font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,transform .1s}
+.btn:hover{background:var(--purple10)}
+.btn:active:not(:disabled){transform:scale(.97)}
 .btn.pri{background:var(--purple);border-color:var(--purple);color:#fff}
 .btn.pri:hover{background:var(--purple80)}
 .btn.danger{background:var(--red);border-color:var(--red);color:#fff}
@@ -156,12 +157,12 @@ tr.dim .rname{color:var(--dp80)}
 .tag button:hover{background:#fff;color:var(--dp)}
 .tags input{flex:1;min-width:140px;border:0;outline:0;font-size:13px;height:24px}
 /* preview */
-.pv{border:1px solid var(--dp10);border-radius:12px;padding:16px;background:var(--surface)}
+.pv{border:1px solid var(--dp10);border-radius:8px;padding:16px;background:var(--surface)}
 .pv-h{display:flex;gap:12px;align-items:flex-start}
 .badge{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex:none}
 .badge.A{background:#8FCF63}.badge.B{background:#00A63E}.badge.C{background:#0064C8}.badge.D{background:var(--purple)}
 .pv-t{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pv-t .cd{font-size:10px;font-weight:500;background:var(--blue10);border-radius:4px;padding:3px 8px;color:var(--dp80)}
+.pv-t .cd{font-size:10px;font-weight:500;background:var(--blue10);border-radius:4px;padding:3px 8px;color:var(--dp80);letter-spacing:.02em}
 .pv-m{font-size:12px;color:var(--dp80);margin-top:2px}
 .pv-s{font-size:13px;margin:12px 0}
 .pv-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
@@ -242,42 +243,41 @@ tr.dim .rname{color:var(--dp80)}
 /* ---------- data ---------- */
 const STAGES = [['Supply', 'What happens on the deal’s assigned ad units before deal matching.'], ['Demand', 'Bid requests sent to the deal’s DSPs and what comes back.'], ['Auction', 'How the deal’s bids do in the HX auction.'], ['Delivery', 'Won impressions that are rendered and seen.'], ['Pacing', 'Delivery against the deal’s plan.']];
 const PHASES = { A: 'Phase A · Ad-unit level', B: 'Phase B · Deal level', C: 'Phase C · DSP level', D: 'Phase D · Delivery' };
-const OWNERS = ['Publisher / Supply', 'Deal set-up', 'DSP / Fanout', 'DSP', 'Exchange', 'AdOps'];
+const OWNERS = ['Supply', 'AdOps', 'DSP', 'Exchange', 'Delivery'];
 const NO_DATA = 'Ships disabled: its input data is not available until the funnel data feeds the rule.';
-const R = (code, stage, title, metric, den, dir, rel, abs, absKind, vol, dwell, rec, cad, cls, owner, phase, desc, steps, causes, enabled, open, deals) =>
-  ({ code, stage, title, metric, den, dir, rel, abs, absKind, vol, dwell, rec, cad, cls, owner, phase, desc, steps, causes, enabled, open, deals });
+const WIN = 'Hourly · 4 h window · 20-day baseline, min 3 windows';
+const R = (code, stage, title, metric, den, dir, rel, abs, absKind, vol, dwell, rec, cad, cls, owner, phase, desc, steps, causes, enabled, open, deals, strategy) =>
+  ({ code, stage, title, metric, den, dir, rel, abs, absKind, vol, dwell, rec, cad, cls, owner, phase, desc, steps, causes, enabled, open, deals, strategy: !!strategy, ver: 1 });
 const DEFAULTS = [
-  R('SUPPLY_ELIGIBLE_DROP', 'Supply', 'Eligible requests fell', 'Eligible requests', 'None (a count)', 'down', 40, 0, 'count', 1000, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'A', 'Eligible requests fell to {observed} from a baseline of {baseline} during {window}.',
+  R('SUPPLY_ELIGIBLE_DROP', 'Supply', 'Eligible requests dropped', 'Eligible requests', 'Requests that passed the supply checks and reached deal matching', 'down', 40, 0, 'count', 1000, 3, 1, 'Hourly', 'Degrading', 'Supply', 'A', 'Eligible requests fell to {observed} from {baseline} during {window}.',
     ['Deal audit log: were ad units detached from the deal, or was the deal’s supply changed?', 'No changes → funnel phase A for those ad units: did a drop reason grow?', 'No reason grew → total traffic on those ad units fell. Check whether the site/app or publisher was disabled.', 'Compare with other deals on the same ad units. All down → publisher-wide. Only this deal → deal supply configuration.', 'Still unexplained → contact the publisher and ask what changed on their side.'],
     ['ad unit detached', 'site/app or publisher disabled', 'publisher traffic drop', 'tag removed from the page'], false, 0, 0),
-  R('SUPPLY_REJECTIONS', 'Supply', 'More requests are rejected before deal matching', 'Supply rejection rate', 'All incoming requests on the deal’s assigned supply', 'up', 30, 0.05, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'A', 'The share of requests rejected before deal matching rose to {observed} from a baseline of {baseline} during {window}.',
+  R('SUPPLY_TARGETING_BLOCK', 'Supply', 'Targeting blocks rose', 'Targeting block rate', 'Targeting rejections / all incoming requests on the deal’s assigned supply', 'up', 30, 0.05, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'AdOps', 'B', 'Targeting block rate rose to {observed} from {baseline} during {window}.',
+    ['Deal audit log: was the deal’s targeting changed?', 'No change → the traffic mix shifted. Compare the geo and device split with last week.', 'Supply funnel of the deal: rejections by reason on the assigned ad units.'],
+    ['deal targeting narrowed', 'supply mix changed', 'ad unit configuration'], false, 0, 0),
+  R('SUPPLY_REJECTIONS', 'Supply', 'Supply rejections rose', 'Supply rejection rate', 'Supply rejections / all incoming requests on the deal’s assigned supply', 'up', 30, 0.05, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'Supply', 'A', 'Supply rejection rate rose to {observed} from {baseline} during {window}.',
     ['Funnel phase A: which rejection reason grew, ad-unit mismatch, privacy, IVT or opt-out?', 'Ad-unit mismatch → check the ad unit’s type and channel set-up.', 'Privacy or opt-out → ask the publisher whether consent signals changed.'],
     ['ad unit type or channel mismatch', 'consent or privacy signals', 'IVT spike', 'more opt-out traffic'], false, 0, 0),
-  R('SUPPLY_TARGETING_BLOCK', 'Supply', 'Targeting is rejecting more traffic', 'Targeting block rate', 'All incoming requests on the deal’s assigned supply', 'up', 30, 0.05, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'Deal set-up', 'B', 'The share of requests rejected by deal targeting rose to {observed} from a baseline of {baseline} during {window}.',
-    ['Deal audit log: was the deal’s targeting changed?', 'No change → the traffic mix shifted. Compare the geo and device split with last week.'],
-    ['targeting change', 'change in the traffic mix'], false, 0, 0),
-  R('FANOUT_THROTTLE', 'Demand', 'Requests are being throttled before the DSP', 'Throttle rate', 'Requests that passed deal matching', 'up', 50, 0.05, 'pp', 5000, 3, 1, 'Hourly', 'Degrading', 'DSP / Fanout', 'C', 'The share of requests throttled before the DSP rose to {observed} from a baseline of {baseline} during {window}.',
+  R('FANOUT_THROTTLE', 'Demand', 'Throttling rose', 'Throttle rate', 'Throttled requests / requests that passed deal matching', 'up', 50, 0.05, 'pp', 5000, 3, 1, 'Hourly', 'Degrading', 'Exchange', 'C', 'Throttle rate rose to {observed} from {baseline} during {window}.',
     ['Check the throttle settings for this DSP.', 'Compare with other deals sent to the same DSP.'], ['DSP request limit', 'throttle setting change'], false, 0, 0),
-  R('DEMAND_NO_BID', 'Demand', 'The DSP bids less often', 'Bid rate', 'Bid requests sent', 'down', 50, 0.01, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'DSP', 'C', 'Bid rate fell to {observed} from a baseline of {baseline} during {window}.',
+  R('DEMAND_NO_BID', 'Demand', 'Bid rate dropped', 'Bid rate', 'Bid responses / bid requests sent', 'down', 50, 0.01, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'DSP', 'C', 'Bid rate fell to {observed} from {baseline} over {window}.',
     ['Demand funnel: did “No bid” grow for one DSP or for all of them?', 'One DSP → ask the DSP whether the campaign is paused or out of budget.', 'All DSPs → check what changed in the bid request (floor, deal ID, formats).'], ['campaign paused', 'budget exhausted', 'floor raised'], true, 12, 9),
-  R('DEMAND_BID_REJECTED', 'Demand', 'More bids are rejected', 'Bid rejection rate', 'Bid responses', 'up', 30, 0.05, 'pp', 500, 3, 1, 'Hourly', 'Degrading', 'DSP', 'C', 'The share of rejected bids rose to {observed} from a baseline of {baseline} during {window}.',
-    ['Reasons panel of the demand funnel: which rejection reason grew?', 'Creative or category blocks → check the blocked creatives list and the deal’s category rules.'], ['creative blocked', 'bid below floor', 'wrong deal ID in the bid'], true, 4, 4),
-  R('DEMAND_TIMEOUT', 'Demand', 'The DSP answers too slowly', 'DSP timeout rate', 'Bid requests sent', 'up', 50, 0.02, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'DSP / Fanout', 'C', 'The share of bid requests that timed out rose to {observed} from a baseline of {baseline} during {window}.',
-    ['Check the DSP’s response time on other deals.', 'Only this deal → check the time budget set for the deal.'], ['DSP latency', 'time budget too short'], true, 2, 2),
-  R('AUCTION_WIN_RATE_DROP', 'Auction', 'The deal wins fewer auctions', 'HX auction win rate', 'Bid responses', 'down', 40, 0.02, 'pp', 500, 3, 1, 'Hourly', 'Degrading', 'Exchange', 'C', 'Win rate fell to {observed} from a baseline of {baseline} during {window}.',
+  R('DEMAND_TIMEOUT', 'Demand', 'DSP timeouts rose', 'Timeout rate', 'DSP timeouts / bid requests sent', 'up', 200, 0.02, 'pp', 1000, 2, 1, 'Hourly', 'Degrading', 'DSP', 'C', 'Timeout rate rose to {observed} from {baseline} over {window}.',
+    ['DSP latency dashboard: did the response time grow?', 'Timeouts by DSP endpoint: one endpoint or all of them?'], ['DSP endpoint latency', 'network issues', 'timeout set too low'], true, 2, 2),
+  R('DEMAND_ERROR', 'Demand', 'DSP errors rose', 'Error rate', 'DSP errors / bid requests sent', 'up', 100, 0.005, 'pp', 1000, 2, 1, 'Hourly', 'Degrading', 'DSP', 'C', 'Error rate rose to {observed} from {baseline} over {window}.',
+    ['Bid response error rate by DSP endpoint.'], ['DSP endpoint outage', 'malformed responses', 'integration change'], true, 4, 4),
+  R('AUCTION_WIN_DROP', 'Auction', 'Win rate dropped', 'Win rate', 'HX auction wins / bid responses', 'down', 30, 0.02, 'pp', 200, 3, 1, 'Hourly', 'Degrading', 'AdOps', 'C', 'Win rate fell to {observed} from {baseline} over {window}.',
     ['Compare the deal’s bid price with the clearing price for the same ad units.', 'Check whether a higher-priority deal started on the same supply.'], ['outbid by another deal', 'bid price lowered'], true, 7, 6),
-  R('AUCTION_BELOW_FLOOR', 'Auction', 'More bids come in below the floor', 'Below-floor bid rate', 'Bid responses', 'up', 30, 0.05, 'pp', 500, 3, 1, 'Hourly', 'Degrading', 'Deal set-up', 'C', 'The share of bids below the floor rose to {observed} from a baseline of {baseline} during {window}.',
+  R('AUCTION_BELOW_FLOOR', 'Auction', 'Below-floor bids rose', 'Below-floor share', 'Bids below the floor / bid responses', 'up', 30, 0.1, 'pp', 200, 3, 1, 'Hourly', 'Degrading', 'AdOps', 'C', 'Below-floor share rose to {observed} from {baseline} over {window}.',
     ['Deal audit log: was the floor price changed?', 'No change → ask the DSP whether the bid price was lowered.'], ['floor raised', 'DSP bid price lowered'], true, 3, 3),
-  R('AUCTION_CPM_DROP', 'Auction', 'The clearing price fell', 'Average clearing CPM', 'None (an average)', 'down', 30, 0, 'cur', 200, 3, 1, 'Hourly', 'Degrading', 'Exchange', 'C', 'Average clearing CPM fell to {observed} from a baseline of {baseline} during {window}.',
-    ['Check whether the supply mix moved to cheaper ad units.', 'Check the DSP’s bid price over the same hours.'], ['cheaper supply mix', 'lower bids'], true, 1, 1),
-  R('DELIVERY_RENDER_DROP', 'Delivery', 'Fewer won impressions are rendered', 'Render rate', 'HX auction wins', 'down', 30, 0.05, 'pp', 300, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'D', 'Render rate fell to {observed} from a baseline of {baseline} during {window}.',
+  R('DELIVERY_RENDER_GAP', 'Delivery', 'Render gap widened', 'Render rate', 'Rendered impressions / HX auction wins', 'down', 10, 0.05, 'pp', 500, 3, 1, 'Hourly', 'Degrading', 'Delivery', 'D', 'Render rate fell to {observed} from {baseline} over {window}.',
     ['Demand funnel: did “Lost on publisher side” grow?', 'Check the creative: size, weight and load errors.', 'Ask the publisher whether the page or the wrapper changed.'], ['lost on publisher side', 'heavy or broken creative', 'wrapper timeout'], true, 5, 5),
-  R('DELIVERY_VIEWABILITY_DROP', 'Delivery', 'Viewability fell', 'Viewable rate', 'Rendered impressions', 'down', 25, 0.05, 'pp', 300, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'D', 'Viewable rate fell to {observed} from a baseline of {baseline} during {window}.',
-    ['Compare viewability by ad unit: which placement dropped?', 'Ask the publisher whether the placement moved on the page.'], ['placement moved below the fold', 'new low-viewability ad unit'], true, 2, 2),
-  R('PACING_UNDERDELIVERY', 'Pacing', 'The deal is behind its impression plan', 'Delivered vs expected impressions', 'Expected impressions to date', 'down', 30, 0, 'count', 0, 2, 1, 'Daily', 'Underdelivering', 'AdOps', 'B', 'The deal delivered {observed} against an expected {baseline} during {window}.',
-    ['Open findings on this deal: work the earliest funnel stage first.', 'No findings → the plan may be too high for the assigned supply. Review the plan with the buyer.'], ['upstream funnel problem', 'plan too high for the supply'], true, 9, 9),
-  R('PACING_SPEND_BEHIND', 'Pacing', 'Spend is behind the budget pace', 'Spend vs budget pace', 'Expected spend to date', 'down', 30, 0, 'cur', 0, 2, 1, 'Daily', 'Underdelivering', 'AdOps', 'B', 'The deal spent {observed} against an expected {baseline} during {window}.',
-    ['Check delivery first: is the deal behind its impression plan?', 'Delivery is fine → the clearing price is lower than planned.'], ['underdelivery', 'lower clearing price than planned'], true, 6, 6)
+  R('DELIVERY_IMPRESSIONS_DROP', 'Delivery', 'Impressions dropped', 'Impressions', 'None (a count)', 'down', 50, 0, 'count', 100, 3, 1, 'Hourly', 'Underdelivering', 'AdOps', 'D', 'Impressions fell to {observed} from {baseline} over {window}.',
+    ['Open findings on this deal: work the earliest funnel stage first.', 'No other findings → check whether the deal or its ad units were paused.'], ['upstream funnel problem', 'deal or ad unit paused'], true, 2, 2),
+  R('DELIVERY_ECPM_DROP', 'Delivery', 'eCPM dropped', 'eCPM', 'Revenue / rendered impressions × 1000', 'down', 25, 0, 'cur', 500, 3, 1, 'Hourly', 'Degrading', 'AdOps', 'D', 'eCPM fell to {observed} from {baseline} over {window}.',
+    ['Check whether the supply mix moved to cheaper ad units.', 'Check the DSP’s bid price over the same hours.'], ['cheaper supply mix', 'lower bids'], true, 1, 1),
+  R('PACING_SHORTFALL', 'Pacing', 'Pacing shortfall', 'Pacing ratio', 'Delivered / expected to date', 'down', 0, 0, 'count', 0, 1, 1, 'Daily', 'Underdelivering', 'AdOps', 'B', 'The deal delivered {observed} against an expected {baseline} over {window}.',
+    ['Open findings on this deal: work the earliest funnel stage first.', 'No findings → the plan may be too high for the assigned supply. Review the plan with the buyer.'], ['upstream funnel problem', 'plan too high for the supply'], true, 9, 9, true)
 ];
 const clone = o => JSON.parse(JSON.stringify(o));
 const DEALS = ['Pfizer · Oncology HCP Q4', 'Novartis · Cardio Awareness', 'Bayer · Derm Launch', 'Sanofi · Vaccines Always-on'];
@@ -286,18 +286,18 @@ const NOW = Date.UTC(2026, 11, 9, 12, 2);
 const S = {
   role: 'admin', view: 'global', tab: 'rules',
   G: clone(DEFAULTS),
-  deal: Object.fromEntries(DEFAULTS.map(r => [r.code, r.code !== 'AUCTION_CPM_DROP'])),
-  dealOpen: { DEMAND_NO_BID: 1, DELIVERY_RENDER_DROP: 1 },
+  deal: Object.fromEntries(DEFAULTS.map(r => [r.code, r.code !== 'DELIVERY_ECPM_DROP'])),
+  dealOpen: { DEMAND_NO_BID: 1, DELIVERY_RENDER_GAP: 1 },
   create: Object.fromEntries(DEFAULTS.map(r => [r.code, true])),
   E: null, hist: null, af: { scope: 'all', rule: 'all', deal: 'all', who: 'all', field: 'all', period: '30' },
   audit: [
-    { t: NOW - 3 * 3600e3, who: 'Olena Marchuk', scope: 'Deal', deal: DEALS[0], rule: 'AUCTION_CPM_DROP', field: 'Enabled for this deal', old: 'On', nw: 'Off' },
+    { t: NOW - 3 * 3600e3, who: 'Olena Marchuk', scope: 'Deal', deal: DEALS[0], rule: 'DELIVERY_ECPM_DROP', field: 'Enabled for this deal', old: 'On', nw: 'Off' },
     { t: NOW - 26 * 3600e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'DEMAND_NO_BID', field: 'Relative threshold', old: '40 %', nw: '50 %' },
     { t: NOW - 26 * 3600e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'DEMAND_NO_BID', field: 'Likely causes', old: '2 causes', nw: '3 causes' },
-    { t: NOW - 3 * 86400e3, who: 'Chris Hall', scope: 'Deal', deal: DEALS[1], rule: 'PACING_SPEND_BEHIND', field: 'Enabled for this deal', old: 'On', nw: 'Off' },
-    { t: NOW - 6 * 86400e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'DELIVERY_RENDER_DROP', field: 'Dwell (windows)', old: '2', nw: '3' },
+    { t: NOW - 3 * 86400e3, who: 'Chris Hall', scope: 'Deal', deal: DEALS[1], rule: 'PACING_SHORTFALL', field: 'Enabled for this deal', old: 'On', nw: 'Off' },
+    { t: NOW - 6 * 86400e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'DELIVERY_RENDER_GAP', field: 'Dwell (windows)', old: '2', nw: '3' },
     { t: NOW - 9 * 86400e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'AUCTION_BELOW_FLOOR', field: 'Enabled', old: 'Off', nw: 'On' },
-    { t: NOW - 20 * 86400e3, who: 'Chris Hall', scope: 'Deal', deal: DEALS[0], rule: 'DELIVERY_VIEWABILITY_DROP', field: 'Enabled for this deal', old: 'Off', nw: 'On' }
+    { t: NOW - 20 * 86400e3, who: 'Chris Hall', scope: 'Deal', deal: DEALS[0], rule: 'DELIVERY_IMPRESSIONS_DROP', field: 'Enabled for this deal', old: 'Off', nw: 'On' }
   ]
 };
 const $ = id => document.getElementById(id);
@@ -307,7 +307,7 @@ const fN = n => Number(n).toLocaleString('en-US');
 const rule = code => S.G.find(r => r.code === code);
 const dflt = code => DEFAULTS.find(r => r.code === code);
 const absText = r => !r.abs ? '' : r.absKind === 'pp' ? `${+(r.abs * 100).toFixed(2)} pp` : r.absKind === 'cur' ? `$${r.abs}` : fN(r.abs);
-const trigger = r => `${r.dir === 'down' ? '↓' : '↑'} ${r.rel} %${r.abs ? ` and ≥ ${absText(r)}` : ''}`;
+const trigger = r => r.strategy ? 'Strategy' : `${r.dir === 'down' ? '↓' : '↑'} ${r.rel} %${r.abs ? ` and ≥ ${absText(r)}` : ''}`;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fT = t => { const d = new Date(t); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
 const me = () => S.role === 'admin' ? 'Bohdan Pazych' : 'Olena Marchuk';
@@ -323,14 +323,15 @@ const VF = [
   { k: 'dwell', label: 'Dwell (windows)', min: 1, max: 24, int: 1, help: 'Breached windows in a row before a finding opens. 1–24.' },
   { k: 'rec', label: 'Recovery (windows)', min: 1, max: 24, int: 1, help: 'Clear windows in a row before an open finding closes. 1–24.' }
 ];
-const LABEL = { rel: 'Relative threshold', abs: 'Minimum absolute delta', vol: 'Minimum volume', dwell: 'Dwell (windows)', rec: 'Recovery (windows)', cad: 'Cadence', cls: 'Status class', title: 'Title', desc: 'Description template', phase: 'Phase', owner: 'Destination (owner)', steps: 'Where to look', causes: 'Likely causes' };
+const vf = r => r.strategy ? VF.filter(f => f.k === 'dwell' || f.k === 'rec') : VF;
+const LABEL = { rel: 'Relative threshold', abs: 'Minimum absolute delta', vol: 'Minimum volume', dwell: 'Dwell (windows)', rec: 'Recovery (windows)', cad: 'Cadence', cls: 'Status class', title: 'Title', desc: 'Description template', phase: 'Phase', owner: 'Owner', steps: 'Where to look', causes: 'Likely causes' };
 const VALUE_KEYS = ['rel', 'abs', 'vol', 'dwell', 'rec', 'cad', 'cls'], TEXT_KEYS = ['title', 'desc', 'phase', 'owner', 'steps', 'causes'];
 const show = (k, v) => k === 'rel' ? `${v} %` : k === 'phase' ? PHASES[v] : k === 'steps' ? `${v.filter(x => x.trim()).length} steps` : k === 'causes' ? `${v.length} causes` : String(v);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const diff = (a, b) => [...VALUE_KEYS, ...TEXT_KEYS].filter(k => !same(a[k], b[k])).map(k => ({ k, label: LABEL[k], old: show(k, a[k]), nw: show(k, b[k]), value: VALUE_KEYS.includes(k), edited: (k === 'steps' || k === 'causes') && show(k, a[k]) === show(k, b[k]) }));
 function errors(d) {
   const e = {};
-  for (const f of VF) { const raw = d[f.k], v = Number(raw);
+  for (const f of vf(d)) { const raw = d[f.k], v = Number(raw);
     if (raw === '' || raw === null || Number.isNaN(v)) e[f.k] = 'Enter a number.';
     else if (f.int && !Number.isInteger(v)) e[f.k] = 'Enter a whole number.';
     else if (v < f.min) e[f.k] = f.max ? `Enter a value from ${f.min} to ${f.max}.` : `Enter ${f.min} or more.`;
@@ -351,13 +352,13 @@ function viewGlobal() {
     <div class="sum"><b>${S.G.length}</b> rules · <b>${on}</b> enabled · <b>${chg}</b> changed from default</div></div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === 'rules'}" data-tab="rules">Rules</button><button role="tab" aria-selected="${S.tab === 'history'}" data-tab="history">Change history</button></div>`;
   if (S.tab === 'history') return h + auditTable(false);
-  h += `<div class="tw"><table><thead><tr><th>Rule</th><th>Metric</th><th>Trigger</th><th class="n">Min volume</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>Class</th><th>Destination</th><th class="n">Enabled</th></tr></thead><tbody>`;
+  h += `<div class="tw"><table><thead><tr><th>Rule</th><th>Metric</th><th>Trigger</th><th class="n">Min volume</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>Class</th><th>Owner</th><th class="n">Version</th><th class="n">Enabled</th></tr></thead><tbody>`;
   for (const [st, about] of STAGES) {
     const rs = S.G.filter(r => r.stage === st);
-    h += `<tr class="grp"><td colspan="9">${st}<span>${about}</span></td></tr>`;
+    h += `<tr class="grp"><td colspan="10">${st}<span>${about}</span></td></tr>`;
     for (const r of rs) { const c = diff(dflt(r.code), r).length;
       h += `<tr class="row ${r.enabled ? '' : 'dim'}" data-edit="${r.code}" tabindex="0"><td><span class="code">${r.code}</span><span class="rname">${esc(r.title)}</span> ${c ? '<span class="chip blue">Edited</span>' : ''}</td>
-        <td>${esc(r.metric)}</td><td>${trigger(r)}</td><td class="n">${fN(r.vol)}</td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${r.cls}</td><td>${esc(r.owner)}</td>
+        <td>${esc(r.metric)}</td><td>${trigger(r)}</td><td class="n">${r.strategy ? '–' : fN(r.vol)}</td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${r.cls}</td><td>${esc(r.owner)}</td><td class="n">${r.ver}</td>
         <td><div class="cellsw"><span class="chip ${r.enabled ? 'on' : 'off'}">${r.enabled ? 'On' : 'Off'}</span><button class="sw" role="switch" aria-checked="${r.enabled}" aria-label="${r.enabled ? 'Disable' : 'Enable'} ${r.code}" data-gsw="${r.code}"></button></div></td></tr>`; }
   }
   return h + `</tbody></table></div><div class="note">${ic('info')}<span>Click a rule to change its values and the text AdOps sees in a finding. Every change is confirmed before it is saved and recorded in the change history.</span></div>`;
@@ -379,11 +380,11 @@ function drawerHTML() {
         <div class="statebox"><button class="sw" role="switch" aria-checked="${g.enabled}" data-gsw="${code}" aria-label="Enabled for the whole exchange"></button><div><b>${g.enabled ? 'Enabled for the whole exchange' : 'Disabled for the whole exchange'}</b><br><span>${g.enabled ? `Runs on every deal where it is switched on. ${g.open} open findings on ${g.deals} deals right now.` : 'Does not run on any deal and cannot be switched on per deal.'}</span></div></div>
         ${!g.enabled && !dflt(code).enabled ? `<div class="note warn" style="margin-top:8px">${ic('warn')}<span>${NO_DATA}</span></div>` : ''}
       </section>
-      <section class="sec"><h3>${ic('lock')} Bound to the query</h3><p>These four are tied to the query behind the rule. Changing them here would silently break the check, so they are read-only.</p>
-        <dl class="locked"><div><dt>${ic('lock')} Finding code</dt><dd class="mono">${code}</dd></div><div><dt>${ic('lock')} Metric</dt><dd>${esc(g.metric)}</dd></div><div><dt>${ic('lock')} Direction</dt><dd>${g.dir === 'down' ? 'Down (drop below the baseline)' : 'Up (rise above the baseline)'}</dd></div><div><dt>${ic('lock')} Denominator</dt><dd>${esc(g.den)}</dd></div></dl>
+      <section class="sec"><h3>${ic('lock')} Bound to the query</h3><p>Code, metric, direction and denominator are tied to the query behind the rule. Changing them here would silently break the check, so they are read-only.</p>
+        <dl class="locked"><div><dt>${ic('lock')} Finding code</dt><dd class="mono">${code}</dd></div><div><dt>${ic('lock')} Metric</dt><dd>${esc(g.metric)}</dd></div><div><dt>${ic('lock')} Direction</dt><dd>${g.dir === 'down' ? 'Down (drop below the baseline)' : 'Up (rise above the baseline)'}</dd></div><div><dt>${ic('lock')} Denominator</dt><dd>${esc(g.den)}</dd></div><div><dt>${ic('lock')} Window</dt><dd>${g.cad === 'Daily' ? 'Daily · completed UTC day' : WIN}</dd></div><div><dt>${ic('lock')} Configuration version</dt><dd>${g.ver} · goes up by one with every saved change</dd></div></dl>
       </section>
       <section class="sec"><h3>Values</h3><p>When the rule counts a window as breached and how long before a finding opens or closes.</p>
-        <div class="grid">${VF.map(f => fieldHTML(f, d)).join('')}${sel('cad', ['Hourly', 'Daily'])}<span class="help">How often the window advances: every completed hour or once per completed UTC day.</span></div>${sel('cls', ['Degrading', 'Underdelivering'])}<span class="help">The deal status an open finding of this rule sets.</span></div></div>
+        ${d.strategy ? `<div class="note" style="margin-bottom:12px">${ic('info')}<span>This rule has no threshold of its own: it compares delivery with the deal’s pacing strategy, so there is no relative threshold, absolute delta or minimum volume to set.</span></div>` : ''}<div class="grid">${vf(d).map(f => fieldHTML(f, d)).join('')}${sel('cad', ['Hourly', 'Daily'])}<span class="help">How often the window advances: every completed hour or once per completed UTC day.</span></div>${sel('cls', ['Degrading', 'Underdelivering'])}<span class="help">The deal status an open finding of this rule sets.</span></div></div>
       </section>
       <section class="sec"><h3>What AdOps sees in a finding</h3><p>The text shown on the deal’s Performance page when this rule opens a finding. The preview below updates as you type.</p>
         <div class="grid two">
@@ -391,7 +392,7 @@ function drawerHTML() {
           <div class="f full" data-f="desc"><div class="fld"><div class="in"><label for="f-desc">Description template</label><textarea id="f-desc" data-k="desc" rows="2">${esc(d.desc)}</textarea></div></div><span class="errm" hidden></span>
             <div class="ph">Insert a value: <button type="button" data-ph="{observed}">{observed}</button><button type="button" data-ph="{baseline}">{baseline}</button><button type="button" data-ph="{window}">{window}</button><span class="dflt" hidden></span></div></div>
           ${sel('phase', Object.entries(PHASES))}<span class="help">The funnel phase shown under the title. Findings are worked from the earliest phase.</span></div>
-          ${sel('owner', OWNERS)}<span class="help">Who the finding is handed to (“Destination”).</span></div>
+          ${sel('owner', OWNERS)}<span class="help">The team the finding is handed to.</span></div>
           <div class="f full" data-f="steps"><label class="help" style="font-size:12px;color:var(--dp)"><b>Where to look</b> · numbered steps, in the order AdOps should check them</label>
             <ol class="steps">${d.steps.map((s, i) => `<li><span class="num">${i + 1}</span><textarea rows="1" data-step="${i}" aria-label="Step ${i + 1}">${esc(s)}</textarea><button class="ib" data-mv="${i},-1" aria-label="Move step ${i + 1} up" ${i ? '' : 'disabled'}>${ic('up')}</button><button class="ib" data-mv="${i},1" aria-label="Move step ${i + 1} down" ${i < d.steps.length - 1 ? '' : 'disabled'}>${ic('down')}</button><button class="ib" data-rm="${i}" aria-label="Remove step ${i + 1}" ${d.steps.length > 1 ? '' : 'disabled'}>${ic('x')}</button></li>`).join('')}</ol>
             <div><button class="btn text" data-add-step ${d.steps.length >= 8 ? 'disabled' : ''}>${ic('plus')} Add step</button></div><span class="errm" hidden></span><span class="dflt" hidden></span></div>
@@ -418,7 +419,7 @@ function refreshDrawer() {
   const sumText = esc(d.desc).replace(/\{(observed|baseline|window)\}/g, (m, k) => `<b>${sample[k]}</b>`);
   $('pv').innerHTML = `<div class="pv-h"><span class="badge ${d.phase}">${d.phase}</span><div><div class="pv-t">${esc(d.title) || '<span style="color:var(--dp60)">Title</span>'} <span class="cd">${code}</span></div><div class="pv-m">${esc(g.metric)} · ${g.stage} · ${PHASES[d.phase]}</div></div></div>
     <p class="pv-s">${sumText}</p><div class="pv-g"><div><div class="cap">Where to look</div><ol>${d.steps.filter(s => s.trim()).map(s => `<li>${esc(s)}</li>`).join('') || '<li style="color:var(--dp60)">No steps yet</li>'}</ol></div>
-    <div><div class="cap">Likely causes</div><div class="cs">${d.causes.map(c => `<span>${esc(c)}</span>`).join('') || '<span style="background:none;color:var(--dp60);padding-left:0">None</span>'}</div><div class="cap" style="margin-top:12px">Destination</div><div style="font-size:12px">${esc(d.owner)}</div></div></div>`;
+    <div><div class="cap">Likely causes</div><div class="cs">${d.causes.map(c => `<span>${esc(c)}</span>`).join('') || '<span style="background:none;color:var(--dp60);padding-left:0">None</span>'}</div><div class="cap" style="margin-top:12px">Owner</div><div style="font-size:12px">${esc(d.owner)}</div></div></div>`;
 }
 const coerce = (k, v) => VF.some(f => f.k === k) ? (v === '' || Number.isNaN(Number(v)) ? v : Number(v)) : v;
 const norm = d => { const o = clone(d); VF.forEach(f => o[f.k] = Number(o[f.k])); o.steps = o.steps.map(s => s.trim()).filter(Boolean); o.title = o.title.trim(); o.desc = o.desc.trim(); return o; };
@@ -437,11 +438,11 @@ function consequences(ch, g) {
 }
 function askSave() { const { code, d } = S.E, g = rule(code), nd = norm(d), ch = diff(g, nd);
   dialog({ title: `Save changes to ${code}?`, ok: 'Save changes', body: `<p>${ch.length} change${ch.length > 1 ? 's' : ''} for the whole exchange:</p>${diffTable(ch)}${consequences(ch, g)}`,
-    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Text edited' : c.nw)); Object.assign(g, nd, { enabled: g.enabled, open: g.open, deals: g.deals }); S.E = null; toast(`${code} saved. Changes apply from the next run.`); } }); }
+    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Text edited' : c.nw)); Object.assign(g, nd, { enabled: g.enabled, open: g.open, deals: g.deals, ver: g.ver + 1 }); S.E = null; toast(`${code} saved. Changes apply from the next run.`); } }); }
 function askReset() { const { code } = S.E, g = rule(code), df = dflt(code), ch = diff(g, df);
   if (!ch.length) { S.E.d = clone(g); drawLayer(); return; }
   dialog({ title: `Reset ${code} to default?`, ok: 'Reset to default', body: `<p>The seeded values come back for this rule. On / off is not changed.</p>${diffTable(ch)}${consequences(ch, g)}`,
-    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Default text' : c.nw)); Object.assign(g, clone(df), { enabled: g.enabled, open: g.open, deals: g.deals }); if (S.E) S.E.d = clone(g); toast(`${code} reset to default.`); } }); }
+    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Default text' : c.nw)); Object.assign(g, clone(df), { enabled: g.enabled, open: g.open, deals: g.deals, ver: g.ver + 1 }); if (S.E) S.E.d = clone(g); toast(`${code} reset to default.`); } }); }
 function askGlobalSwitch(code) { const g = rule(code);
   if (g.enabled) dialog({ title: `Disable ${code} for every deal?`, danger: 1, ok: 'Disable rule', body: `<p>“${esc(g.title)}” stops running on all deals.</p><ul class="red"><li><b>${g.open} open finding${g.open === 1 ? '' : 's'} on ${g.deals} deal${g.deals === 1 ? '' : 's'} will close</b> with the reason RuleDisabled.</li><li>The status of those deals is recomputed right away, so some may leave Degrading.</li><li>Per-deal switches keep their position but show the rule as “Off globally” and cannot be changed.</li></ul>`,
     yes() { log('Global', code, 'Enabled', 'On', 'Off'); g.enabled = false; g.open = 0; g.deals = 0; delete S.dealOpen[code]; toast(`${code} disabled. Open findings closed as RuleDisabled.`); } });
@@ -485,7 +486,7 @@ function viewDeal() {
     for (const r of S.G.filter(x => x.stage === st)) { const on = S.deal[r.code], eff = r.enabled && on;
       const state = !r.enabled ? `<span class="chip lock">${ic('lock')} Not running</span><span class="why">Disabled globally${dflt(r.code).enabled ? ' by Admin' : ': input data is not available yet'}. Cannot be switched on for one deal.</span>`
         : on ? `<span class="chip on">Running</span><span class="why">Enabled for this deal${S.dealOpen[r.code] ? ` · ${S.dealOpen[r.code]} open finding` : ''}</span>` : `<span class="chip off">Not running</span><span class="why">Disabled for this deal</span>`;
-      h += `<tr class="${eff ? '' : 'dim'}"><td><span class="code">${r.code}</span><span class="rname">${esc(r.title)}</span></td><td>${esc(r.metric)} ${trigger(r)}<span class="why">min volume ${fN(r.vol)} · ${r.cls}</span></td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${state}</td>
+      h += `<tr class="${eff ? '' : 'dim'}"><td><span class="code">${r.code}</span><span class="rname">${esc(r.title)}</span></td><td>${esc(r.metric)} ${trigger(r)}<span class="why">${r.strategy ? '' : `min volume ${fN(r.vol)} · `}${r.cls}</span></td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${state}</td>
         <td><div class="cellsw"><button class="sw" role="switch" aria-checked="${r.enabled && on}" ${r.enabled ? '' : 'disabled title="Disabled globally"'} aria-label="${r.code} for this deal" data-dsw="${r.code}"></button></div></td></tr>`; } }
   return h + `</tbody></table></div>`;
 }
@@ -494,7 +495,7 @@ function viewDeal() {
 function auditTable(forDeal) {
   const f = S.af, opt = (k, list) => `<div class="fld"><div class="in"><label for="af-${k}">${list[0]}</label><select id="af-${k}" data-af="${k}">${list[1].map(([v, t]) => `<option value="${esc(v)}" ${f[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`;
   let rows = S.audit.filter(a => (forDeal ? (a.scope === 'Global' ? f.scope !== 'deal' : a.deal === DEALS[0] && f.scope !== 'global') : (f.scope === 'all' || a.scope.toLowerCase() === f.scope) && (f.deal === 'all' || a.deal === f.deal))
-    && (f.rule === 'all' || a.rule === f.rule) && (f.who === 'all' || a.who === f.who) && (f.field === 'all' || (f.field === 'state' ? a.field.startsWith('Enabled') : f.field === 'text' ? ['Title', 'Description template', 'Phase', 'Destination (owner)', 'Where to look', 'Likely causes'].includes(a.field) : !a.field.startsWith('Enabled') && !['Title', 'Description template', 'Phase', 'Destination (owner)', 'Where to look', 'Likely causes'].includes(a.field)))
+    && (f.rule === 'all' || a.rule === f.rule) && (f.who === 'all' || a.who === f.who) && (f.field === 'all' || (f.field === 'state' ? a.field.startsWith('Enabled') : f.field === 'text' ? ['Title', 'Description template', 'Phase', 'Owner', 'Where to look', 'Likely causes'].includes(a.field) : !a.field.startsWith('Enabled') && !['Title', 'Description template', 'Phase', 'Owner', 'Where to look', 'Likely causes'].includes(a.field)))
     && (f.period === 'all' || NOW - a.t <= f.period * 86400e3));
   let h = `<div class="filters">${opt('scope', ['Scope', forDeal ? [['all', 'This deal + global'], ['deal', 'This deal only'], ['global', 'Global only']] : [['all', 'All'], ['global', 'Global'], ['deal', 'Per deal']]])}
     ${opt('rule', ['Rule', [['all', 'All rules'], ...S.G.map(r => [r.code, r.code])]])}${forDeal ? '' : opt('deal', ['Deal', [['all', 'All deals'], ...DEALS.map(d => [d, d])]])}
