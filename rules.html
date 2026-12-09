@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Health Rules</title>
+<meta name="description" content="Global and per-deal configuration of the deal health rules.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deal Health Rules">
+<meta property="og:description" content="Global and per-deal configuration of the deal health rules.">
+<meta property="og:url" content="https://compas-liart.vercel.app/rules.html">
+<meta property="og:image" content="https://compas-liart.vercel.app/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Kentledge";src:url("fonts/Kentledge-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kentledge";src:url("fonts/Kentledge-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Kentledge";src:url("fonts/Kentledge-Bold.woff2") format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Kentledge";src:url("fonts/Kentledge-Black.woff2") format("woff2");font-weight:800 900;font-display:swap}
+:root{
+  --dp:#232951;--dp80:#4F5474;--dp60:#7B7F97;--dp20:#D3D4DC;--dp10:#E9E9ED;
+  --purple:#562E76;--purple80:#6F4A8C;--purple10:#EEEAF1;--blue:#3195C5;--blue10:#EAF4F9;
+  --red:#CF1818;--red10:#FAE8E8;--ok:#2B8A37;--ok10:#E6F4E8;--warn:#7A4B00;--warn10:#FFF6DD;
+  --bg:#F3F4F9;--surface:#fff;--soft:#F8F8F9;
+  --font:"Kentledge","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--dp);font:400 14px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.page{max-width:2200px;margin:0 auto;padding:24px 16px}
+.dnav{display:flex;gap:4px;margin:0 0 12px;padding:4px;background:var(--surface);border-radius:12px;width:max-content;max-width:100%}
+.dnav a{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;color:var(--dp80);text-decoration:none}
+.dnav a:hover{background:var(--soft)}
+.dnav a[aria-current="page"]{background:var(--bg);color:var(--dp);font-weight:600}
+.ic{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.block{background:var(--surface);border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:24px}
+.where{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--dp80)}
+.seg{display:inline-flex;padding:2px;gap:2px;background:var(--surface);border:1px solid var(--dp20);border-radius:8px}
+.seg button{height:28px;padding:0 10px;border:0;border-radius:6px;background:none;font-size:12px;font-weight:500;color:var(--dp80)}
+.seg button:hover{background:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--blue10);color:var(--dp);font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 24px;flex-wrap:wrap}
+h1{margin:0;font-size:24px;line-height:29px;font-weight:900;color:#000;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2{margin:0;font-size:16px;line-height:20px;font-weight:900}
+.sub{margin:8px 0 0;font-size:12px;line-height:17px;color:var(--dp80);max-width:92ch}
+.crumb{font-size:12px;color:var(--dp60);margin:0 0 6px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;background:var(--dp10);color:var(--dp80)}
+.chip.on{background:var(--ok10);color:var(--ok)}
+.chip.off{background:var(--dp10);color:var(--dp80)}
+.chip.red{background:var(--red10);color:var(--red)}
+.chip.warn{background:var(--warn10);color:var(--warn)}
+.chip.blue{background:var(--blue10);color:var(--dp)}
+.chip.lock{background:var(--soft);color:var(--dp60);border:1px dashed var(--dp20)}
+.sum{font-size:12px;color:var(--dp80)}
+.sum b{color:var(--dp);font-weight:600}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--dp10)}
+.tabs button{padding:0 0 10px;border:0;background:none;font-size:14px;font-weight:500;color:var(--dp80);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--dp);font-weight:700;border-color:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--dp20);background:var(--surface);font-size:12px;font-weight:700;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn.pri:hover{background:var(--purple80)}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.text{border-color:transparent;background:none;color:var(--purple);padding:0 8px}
+.btn.text:hover{background:var(--purple10)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* switch */
+.sw{position:relative;width:34px;height:18px;border-radius:9px;border:0;background:var(--dp20);flex:none;padding:0;transition:background .15s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked="true"]{background:var(--dp)}
+.sw[aria-checked="true"]::after{transform:translateX(16px)}
+.sw:disabled{opacity:.5;cursor:not-allowed}
+/* tables */
+.tw{overflow-x:auto;margin:0 -8px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:980px}
+th{font-size:11px;font-weight:500;color:var(--dp60);text-align:left;padding:8px;white-space:nowrap}
+td{padding:10px 8px;border-top:1px solid var(--dp10);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.grp td{background:var(--soft);border-top:0;padding:8px;font-size:12px;font-weight:700}
+tr.grp td span{font-weight:400;color:var(--dp60);margin-left:8px}
+tr.grp td:first-child{border-radius:8px 0 0 8px}tr.grp td:last-child{border-radius:0 8px 8px 0}
+tr.grp+tr td{border-top:0}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+tr.dim td:not(:last-child){color:var(--dp60)}
+.code{font-size:11px;letter-spacing:.02em;color:var(--dp60);display:block}
+.rname{font-weight:500;color:var(--dp)}
+tr.dim .rname{color:var(--dp80)}
+.why{font-size:11px;color:var(--dp60);display:block;margin-top:2px}
+.cellsw{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+/* notes */
+.note{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:12px;line-height:17px;color:var(--dp80)}
+.note .ic{margin-top:2px}
+.note.warn{background:var(--warn10);color:var(--warn)}
+.note.red{background:var(--red10);color:var(--red)}
+.note b{font-weight:600;color:inherit}
+.noaccess{padding:56px 16px;text-align:center;color:var(--dp80)}
+.noaccess b{display:block;font-size:16px;font-weight:900;color:var(--dp);margin-bottom:6px}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(35,41,81,.32);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);background:var(--surface);z-index:21;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(35,41,81,.14)}
+.drawer.wide{width:min(1040px,100vw)}
+.dh{padding:20px 24px 16px;border-bottom:1px solid var(--dp10);display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dh h2{font-size:18px;line-height:24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.db{flex:1;overflow:auto;padding:20px 24px 28px;display:flex;flex-direction:column;gap:24px}
+.df{padding:14px 24px;border-top:1px solid var(--dp10);display:flex;align-items:center;gap:8px}
+.df .sp{flex:1}
+.xbtn{width:32px;height:32px;border:0;border-radius:8px;background:none;display:grid;place-items:center;color:var(--dp80);flex:none}
+.xbtn:hover{background:var(--bg)}
+.sec h3{margin:0 0 4px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec>p{margin:0 0 12px;font-size:12px;line-height:17px;color:var(--dp80)}
+.locked{background:var(--soft);border:1px dashed var(--dp20);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.locked dt{font-size:11px;color:var(--dp60);display:flex;align-items:center;gap:4px}
+.locked dd{margin:2px 0 0;font-size:13px;color:var(--dp80)}
+.locked dd.mono{font-size:12px;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f.full{grid-column:1/-1}
+.fld{display:flex;align-items:center;gap:6px;border:1px solid var(--dp20);border-radius:8px;background:var(--surface);padding:5px 12px 6px;position:relative}
+.fld:focus-within{border-color:var(--purple)}
+.fld .in{flex:1;min-width:0}
+.fld label{display:block;font-size:11px;line-height:14px;color:var(--dp60)}
+.fld input,.fld select,.fld textarea{display:block;width:100%;border:0;outline:0;background:none;padding:0;font-size:14px;line-height:20px;font-weight:500}
+.fld textarea{resize:vertical;min-height:40px;font-weight:400}
+.fld select{appearance:none;padding-right:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23232951' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 2px center}
+.fld .u{font-size:13px;color:var(--dp60)}
+.f.err .fld{border-color:var(--red)}
+.f.chg .fld{border-color:var(--blue);background:#FBFDFE}
+.help{font-size:11px;line-height:15px;color:var(--dp60)}
+.errm{font-size:11px;line-height:15px;color:var(--red);font-weight:500}
+.dflt{font-size:11px;color:var(--blue);font-weight:500}
+.dflt button{border:0;background:none;padding:0;color:var(--purple);font-weight:600;text-decoration:underline;font-size:11px}
+.statebox{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--dp10);border-radius:10px}
+.statebox b{font-weight:600}
+.statebox span{font-size:12px;color:var(--dp80)}
+.ph{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--dp60)}
+.ph button{border:1px solid var(--dp20);background:var(--surface);border-radius:6px;padding:1px 6px;font-size:11px;color:var(--dp80)}
+.ph button:hover{background:var(--bg)}
+.steps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:6px;align-items:flex-start}
+.steps .num{width:20px;height:34px;display:grid;place-items:center;font-size:12px;color:var(--dp60);flex:none}
+.steps textarea{flex:1;border:1px solid var(--dp20);border-radius:8px;padding:6px 10px;font-size:13px;line-height:20px;resize:none;min-height:34px;outline:0;field-sizing:content}
+.steps textarea:focus{border-color:var(--purple)}
+.ib{width:28px;height:34px;border:0;background:none;border-radius:6px;display:grid;place-items:center;color:var(--dp60);flex:none;padding:0}
+.ib:hover:not(:disabled){background:var(--bg);color:var(--dp)}
+.ib:disabled{opacity:.3;cursor:default}
+.tags{display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--dp20);border-radius:8px;padding:6px 8px;align-items:center}
+.tags:focus-within{border-color:var(--purple)}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--blue10);border-radius:6px;padding:3px 4px 3px 8px;font-size:12px}
+.tag button{border:0;background:none;padding:0;width:16px;height:16px;display:grid;place-items:center;color:var(--dp60);border-radius:4px}
+.tag button:hover{background:#fff;color:var(--dp)}
+.tags input{flex:1;min-width:140px;border:0;outline:0;font-size:13px;height:24px}
+/* preview */
+.pv{border:1px solid var(--dp10);border-radius:12px;padding:16px;background:var(--surface)}
+.pv-h{display:flex;gap:12px;align-items:flex-start}
+.badge{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex:none}
+.badge.A{background:#8FCF63}.badge.B{background:#00A63E}.badge.C{background:#0064C8}.badge.D{background:var(--purple)}
+.pv-t{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pv-t .cd{font-size:10px;font-weight:500;background:var(--blue10);border-radius:4px;padding:2px 6px;color:var(--dp80)}
+.pv-m{font-size:12px;color:var(--dp80);margin-top:2px}
+.pv-s{font-size:13px;margin:12px 0}
+.pv-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.cap{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dp60);margin-bottom:6px}
+.pv ol{margin:0;padding-left:18px;font-size:12px;line-height:20px}
+.pv .cs{display:flex;flex-wrap:wrap;gap:6px}
+.pv .cs span{background:var(--blue10);border-radius:6px;padding:3px 8px;font-size:12px}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(35,41,81,.4);padding:16px}
+.dlg>div{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--surface);border-radius:12px;padding:24px;box-shadow:0 12px 32px rgba(35,41,81,.2)}
+.dlg h2{font-size:18px;line-height:24px;margin-bottom:8px}
+.dlg p{margin:0 0 12px;font-size:13px;color:var(--dp80)}
+.dlg ul{margin:0 0 16px;padding:12px 12px 12px 30px;background:var(--soft);border-radius:8px;font-size:13px;line-height:20px;display:flex;flex-direction:column;gap:6px}
+.dlg ul.red{background:var(--red10)}
+.dlg ul b{font-weight:600}
+.diff{width:100%;min-width:0;margin:0 0 16px;font-size:12px}
+.diff td{padding:6px 8px 6px 0;border-top:1px solid var(--dp10);vertical-align:top}
+.diff tr:first-child td{border-top:0}
+.diff td:first-child{color:var(--dp80);white-space:nowrap;width:1%}
+.diff s{color:var(--dp60)}
+.diff b{font-weight:600}
+.dlg .act{display:flex;justify-content:flex-end;gap:8px}
+/* forms on deal views */
+.fake{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;opacity:.55;pointer-events:none}
+.card{border:1px solid var(--dp10);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.rl{display:flex;flex-direction:column}
+.rl .g{font-size:12px;font-weight:700;padding:8px;background:var(--soft);border-radius:8px;margin-top:8px}
+.rl .g:first-child{margin-top:0}
+.rl label.r{display:grid;grid-template-columns:20px minmax(0,1.4fr) minmax(0,1fr) 130px;gap:12px;align-items:center;padding:10px 8px;border-top:1px solid var(--dp10);cursor:pointer}
+.rl .g+label.r{border-top:0}
+.rl label.r>.chip{justify-self:end}
+.rl label.r.na{cursor:not-allowed}
+.rl label.r.na .rname,.rl label.r.na .tr{color:var(--dp60)}
+.rl input[type=checkbox]{width:16px;height:16px;accent-color:var(--purple);margin:0}
+.tr{font-size:12px;color:var(--dp80)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters .fld{padding:3px 10px 4px}
+.filters .fld select{font-size:13px;font-weight:500;min-width:110px}
+.old{color:var(--dp60);text-decoration:line-through}
+.empty{padding:40px 16px;text-align:center;color:var(--dp80);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dp);color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.proto{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:12px 16px;border:1px dashed var(--dp20);border-radius:12px;font-size:12px;color:var(--dp80)}
+.proto b{color:var(--dp);font-weight:600}
+@media (max-width:900px){.block{padding:20px 16px}.grid,.fake{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-g{grid-template-columns:1fr}.rl label.r{grid-template-columns:20px 1fr 130px}.rl label.r .tr{display:none}}
+@media (max-width:560px){.grid,.grid.two,.locked,.fake{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 14 14"><rect x="2.5" y="6" width="9" height="6.5" rx="1.5"/><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6"/><path d="M7 6.3v3.6M7 4.2v.1"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 14 14"><path d="M7 1.8l5.6 10H1.4z"/><path d="M7 5.8v2.8M7 10.4v.1"/></symbol>
+  <symbol id="i-up" viewBox="0 0 14 14"><path d="M3 8.5l4-4 4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 14 14"><path d="M3 5.5l4 4 4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 14 14"><path d="M7 2.5v9M2.5 7h9"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6"/><path d="M7 3.8V7l2.2 1.4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 14 14"><path d="M2 12l.6-2.8L9.8 2l2.2 2.2-7.2 7.2z"/></symbol>
+</svg>
+
+<div class="page">
+  <nav class="dnav" aria-label="Deal sections"><a href="./">Performance</a><a href="funnels.html">Funnels</a><a href="rules.html" aria-current="page">Health rules</a></nav>
+  <div class="where"><span>Where this lives in the product</span>
+    <div class="seg" id="views" role="group" aria-label="Screen">
+      <button data-v="global">Global settings</button><button data-v="create">New deal form</button><button data-v="deal">Deal page</button>
+    </div>
+  </div>
+  <main class="block" id="app"></main>
+  <div class="proto"><b>Prototype only</b><span>Signed in as</span>
+    <div class="seg" id="roles" role="group" aria-label="Role"><button data-r="admin">Admin</button><button data-r="adops">AdOps</button><button data-r="publisher">Publisher</button></div>
+    <span>Switch to see what each role can see and change. Sample data.</span>
+  </div>
+</div>
+<div id="layer"></div>
+
+<script>
+/* ---------- data ---------- */
+const STAGES = [['Supply', 'What happens on the deal’s assigned ad units before deal matching.'], ['Demand', 'Bid requests sent to the deal’s DSPs and what comes back.'], ['Auction', 'How the deal’s bids do in the HX auction.'], ['Delivery', 'Won impressions that are rendered and seen.'], ['Pacing', 'Delivery against the deal’s plan.']];
+const PHASES = { A: 'Phase A · Ad-unit level', B: 'Phase B · Deal level', C: 'Phase C · DSP level', D: 'Phase D · Delivery' };
+const OWNERS = ['Publisher / Supply', 'Deal set-up', 'DSP / Fanout', 'DSP', 'Exchange', 'AdOps'];
+const NO_DATA = 'Ships disabled: its input data is not available until the funnel data feeds the rule.';
+const R = (code, stage, title, metric, den, dir, rel, abs, absKind, vol, dwell, rec, cad, cls, owner, phase, desc, steps, causes, enabled, open, deals) =>
+  ({ code, stage, title, metric, den, dir, rel, abs, absKind, vol, dwell, rec, cad, cls, owner, phase, desc, steps, causes, enabled, open, deals });
+const DEFAULTS = [
+  R('SUPPLY_ELIGIBLE_DROP', 'Supply', 'Eligible requests fell', 'Eligible requests', 'None (a count)', 'down', 40, 0, 'count', 1000, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'A', 'Eligible requests fell to {observed} from a baseline of {baseline} during {window}.',
+    ['Deal audit log: were ad units detached from the deal, or was the deal’s supply changed?', 'No changes → funnel phase A for those ad units: did a drop reason grow?', 'No reason grew → total traffic on those ad units fell. Check whether the site/app or publisher was disabled.', 'Compare with other deals on the same ad units. All down → publisher-wide. Only this deal → deal supply configuration.', 'Still unexplained → contact the publisher and ask what changed on their side.'],
+    ['ad unit detached', 'site/app or publisher disabled', 'publisher traffic drop', 'tag removed from the page'], false, 0, 0),
+  R('SUPPLY_REJECTIONS', 'Supply', 'More requests are rejected before deal matching', 'Supply rejection rate', 'All incoming requests on the deal’s assigned supply', 'up', 30, 0.05, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'A', 'The share of requests rejected before deal matching rose to {observed} from a baseline of {baseline} during {window}.',
+    ['Funnel phase A: which rejection reason grew, ad-unit mismatch, privacy, IVT or opt-out?', 'Ad-unit mismatch → check the ad unit’s type and channel set-up.', 'Privacy or opt-out → ask the publisher whether consent signals changed.'],
+    ['ad unit type or channel mismatch', 'consent or privacy signals', 'IVT spike', 'more opt-out traffic'], false, 0, 0),
+  R('SUPPLY_TARGETING_BLOCK', 'Supply', 'Targeting is rejecting more traffic', 'Targeting block rate', 'All incoming requests on the deal’s assigned supply', 'up', 30, 0.05, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'Deal set-up', 'B', 'The share of requests rejected by deal targeting rose to {observed} from a baseline of {baseline} during {window}.',
+    ['Deal audit log: was the deal’s targeting changed?', 'No change → the traffic mix shifted. Compare the geo and device split with last week.'],
+    ['targeting change', 'change in the traffic mix'], false, 0, 0),
+  R('FANOUT_THROTTLE', 'Demand', 'Requests are being throttled before the DSP', 'Throttle rate', 'Requests that passed deal matching', 'up', 50, 0.05, 'pp', 5000, 3, 1, 'Hourly', 'Degrading', 'DSP / Fanout', 'C', 'The share of requests throttled before the DSP rose to {observed} from a baseline of {baseline} during {window}.',
+    ['Check the throttle settings for this DSP.', 'Compare with other deals sent to the same DSP.'], ['DSP request limit', 'throttle setting change'], false, 0, 0),
+  R('DEMAND_NO_BID', 'Demand', 'The DSP bids less often', 'Bid rate', 'Bid requests sent', 'down', 50, 0.01, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'DSP', 'C', 'Bid rate fell to {observed} from a baseline of {baseline} during {window}.',
+    ['Demand funnel: did “No bid” grow for one DSP or for all of them?', 'One DSP → ask the DSP whether the campaign is paused or out of budget.', 'All DSPs → check what changed in the bid request (floor, deal ID, formats).'], ['campaign paused', 'budget exhausted', 'floor raised'], true, 12, 9),
+  R('DEMAND_BID_REJECTED', 'Demand', 'More bids are rejected', 'Bid rejection rate', 'Bid responses', 'up', 30, 0.05, 'pp', 500, 3, 1, 'Hourly', 'Degrading', 'DSP', 'C', 'The share of rejected bids rose to {observed} from a baseline of {baseline} during {window}.',
+    ['Reasons panel of the demand funnel: which rejection reason grew?', 'Creative or category blocks → check the blocked creatives list and the deal’s category rules.'], ['creative blocked', 'bid below floor', 'wrong deal ID in the bid'], true, 4, 4),
+  R('DEMAND_TIMEOUT', 'Demand', 'The DSP answers too slowly', 'DSP timeout rate', 'Bid requests sent', 'up', 50, 0.02, 'pp', 1000, 3, 1, 'Hourly', 'Degrading', 'DSP / Fanout', 'C', 'The share of bid requests that timed out rose to {observed} from a baseline of {baseline} during {window}.',
+    ['Check the DSP’s response time on other deals.', 'Only this deal → check the time budget set for the deal.'], ['DSP latency', 'time budget too short'], true, 2, 2),
+  R('AUCTION_WIN_RATE_DROP', 'Auction', 'The deal wins fewer auctions', 'HX auction win rate', 'Bid responses', 'down', 40, 0.02, 'pp', 500, 3, 1, 'Hourly', 'Degrading', 'Exchange', 'C', 'Win rate fell to {observed} from a baseline of {baseline} during {window}.',
+    ['Compare the deal’s bid price with the clearing price for the same ad units.', 'Check whether a higher-priority deal started on the same supply.'], ['outbid by another deal', 'bid price lowered'], true, 7, 6),
+  R('AUCTION_BELOW_FLOOR', 'Auction', 'More bids come in below the floor', 'Below-floor bid rate', 'Bid responses', 'up', 30, 0.05, 'pp', 500, 3, 1, 'Hourly', 'Degrading', 'Deal set-up', 'C', 'The share of bids below the floor rose to {observed} from a baseline of {baseline} during {window}.',
+    ['Deal audit log: was the floor price changed?', 'No change → ask the DSP whether the bid price was lowered.'], ['floor raised', 'DSP bid price lowered'], true, 3, 3),
+  R('AUCTION_CPM_DROP', 'Auction', 'The clearing price fell', 'Average clearing CPM', 'None (an average)', 'down', 30, 0, 'cur', 200, 3, 1, 'Hourly', 'Degrading', 'Exchange', 'C', 'Average clearing CPM fell to {observed} from a baseline of {baseline} during {window}.',
+    ['Check whether the supply mix moved to cheaper ad units.', 'Check the DSP’s bid price over the same hours.'], ['cheaper supply mix', 'lower bids'], true, 1, 1),
+  R('DELIVERY_RENDER_DROP', 'Delivery', 'Fewer won impressions are rendered', 'Render rate', 'HX auction wins', 'down', 30, 0.05, 'pp', 300, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'D', 'Render rate fell to {observed} from a baseline of {baseline} during {window}.',
+    ['Demand funnel: did “Lost on publisher side” grow?', 'Check the creative: size, weight and load errors.', 'Ask the publisher whether the page or the wrapper changed.'], ['lost on publisher side', 'heavy or broken creative', 'wrapper timeout'], true, 5, 5),
+  R('DELIVERY_VIEWABILITY_DROP', 'Delivery', 'Viewability fell', 'Viewable rate', 'Rendered impressions', 'down', 25, 0.05, 'pp', 300, 3, 1, 'Hourly', 'Degrading', 'Publisher / Supply', 'D', 'Viewable rate fell to {observed} from a baseline of {baseline} during {window}.',
+    ['Compare viewability by ad unit: which placement dropped?', 'Ask the publisher whether the placement moved on the page.'], ['placement moved below the fold', 'new low-viewability ad unit'], true, 2, 2),
+  R('PACING_UNDERDELIVERY', 'Pacing', 'The deal is behind its impression plan', 'Delivered vs expected impressions', 'Expected impressions to date', 'down', 30, 0, 'count', 0, 2, 1, 'Daily', 'Underdelivering', 'AdOps', 'B', 'The deal delivered {observed} against an expected {baseline} during {window}.',
+    ['Open findings on this deal: work the earliest funnel stage first.', 'No findings → the plan may be too high for the assigned supply. Review the plan with the buyer.'], ['upstream funnel problem', 'plan too high for the supply'], true, 9, 9),
+  R('PACING_SPEND_BEHIND', 'Pacing', 'Spend is behind the budget pace', 'Spend vs budget pace', 'Expected spend to date', 'down', 30, 0, 'cur', 0, 2, 1, 'Daily', 'Underdelivering', 'AdOps', 'B', 'The deal spent {observed} against an expected {baseline} during {window}.',
+    ['Check delivery first: is the deal behind its impression plan?', 'Delivery is fine → the clearing price is lower than planned.'], ['underdelivery', 'lower clearing price than planned'], true, 6, 6)
+];
+const clone = o => JSON.parse(JSON.stringify(o));
+const DEALS = ['Pfizer · Oncology HCP Q4', 'Novartis · Cardio Awareness', 'Bayer · Derm Launch', 'Sanofi · Vaccines Always-on'];
+const USERS = ['Bohdan Pazych', 'Chris Hall', 'Olena Marchuk'];
+const NOW = Date.UTC(2026, 11, 9, 12, 2);
+const S = {
+  role: 'admin', view: 'global', tab: 'rules',
+  G: clone(DEFAULTS),
+  deal: Object.fromEntries(DEFAULTS.map(r => [r.code, r.code !== 'AUCTION_CPM_DROP'])),
+  dealOpen: { DEMAND_NO_BID: 1, DELIVERY_RENDER_DROP: 1 },
+  create: Object.fromEntries(DEFAULTS.map(r => [r.code, true])),
+  E: null, hist: null, af: { scope: 'all', rule: 'all', deal: 'all', who: 'all', field: 'all', period: '30' },
+  audit: [
+    { t: NOW - 3 * 3600e3, who: 'Olena Marchuk', scope: 'Deal', deal: DEALS[0], rule: 'AUCTION_CPM_DROP', field: 'Enabled for this deal', old: 'On', nw: 'Off' },
+    { t: NOW - 26 * 3600e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'DEMAND_NO_BID', field: 'Relative threshold', old: '40 %', nw: '50 %' },
+    { t: NOW - 26 * 3600e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'DEMAND_NO_BID', field: 'Likely causes', old: '2 causes', nw: '3 causes' },
+    { t: NOW - 3 * 86400e3, who: 'Chris Hall', scope: 'Deal', deal: DEALS[1], rule: 'PACING_SPEND_BEHIND', field: 'Enabled for this deal', old: 'On', nw: 'Off' },
+    { t: NOW - 6 * 86400e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'DELIVERY_RENDER_DROP', field: 'Dwell (windows)', old: '2', nw: '3' },
+    { t: NOW - 9 * 86400e3, who: 'Bohdan Pazych', scope: 'Global', deal: '', rule: 'AUCTION_BELOW_FLOOR', field: 'Enabled', old: 'Off', nw: 'On' },
+    { t: NOW - 20 * 86400e3, who: 'Chris Hall', scope: 'Deal', deal: DEALS[0], rule: 'DELIVERY_VIEWABILITY_DROP', field: 'Enabled for this deal', old: 'Off', nw: 'On' }
+  ]
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ic = n => `<svg class="ic"><use href="#i-${n}"/></svg>`;
+const fN = n => Number(n).toLocaleString('en-US');
+const rule = code => S.G.find(r => r.code === code);
+const dflt = code => DEFAULTS.find(r => r.code === code);
+const absText = r => !r.abs ? '' : r.absKind === 'pp' ? `${+(r.abs * 100).toFixed(2)} pp` : r.absKind === 'cur' ? `$${r.abs}` : fN(r.abs);
+const trigger = r => `${r.dir === 'down' ? '↓' : '↑'} ${r.rel} %${r.abs ? ` and ≥ ${absText(r)}` : ''}`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fT = t => { const d = new Date(t); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+const me = () => S.role === 'admin' ? 'Bohdan Pazych' : 'Olena Marchuk';
+let seq = 0;
+const log = (scope, code, field, old, nw) => S.audit.unshift({ t: NOW + (++seq) * 1000, who: me(), scope, deal: scope === 'Deal' ? DEALS[0] : '', rule: code, field, old, nw });
+let toastT; const toast = m => { clearTimeout(toastT); let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; toastT = setTimeout(() => t.remove(), 3200); };
+
+/* ---------- fields ---------- */
+const VF = [
+  { k: 'rel', label: 'Relative threshold', unit: '%', min: 0, max: 1000, help: 'Change against the baseline that counts as a breach. 40 = the metric is 40 % below (or above) its baseline. 0–1000 %.' },
+  { k: 'abs', label: 'Minimum absolute delta', min: 0, help: 'Extra floor on the change, in the metric’s own unit: 0.05 = 5 percentage points for a rate, a plain count for requests. 0 = no floor.' },
+  { k: 'vol', label: 'Minimum volume', min: 0, int: 1, help: 'Volume the window needs to be evaluated at all. Below it the window is skipped as low volume.' },
+  { k: 'dwell', label: 'Dwell (windows)', min: 1, max: 24, int: 1, help: 'Breached windows in a row before a finding opens. 1–24.' },
+  { k: 'rec', label: 'Recovery (windows)', min: 1, max: 24, int: 1, help: 'Clear windows in a row before an open finding closes. 1–24.' }
+];
+const LABEL = { rel: 'Relative threshold', abs: 'Minimum absolute delta', vol: 'Minimum volume', dwell: 'Dwell (windows)', rec: 'Recovery (windows)', cad: 'Cadence', cls: 'Status class', title: 'Title', desc: 'Description template', phase: 'Phase', owner: 'Destination (owner)', steps: 'Where to look', causes: 'Likely causes' };
+const VALUE_KEYS = ['rel', 'abs', 'vol', 'dwell', 'rec', 'cad', 'cls'], TEXT_KEYS = ['title', 'desc', 'phase', 'owner', 'steps', 'causes'];
+const show = (k, v) => k === 'rel' ? `${v} %` : k === 'phase' ? PHASES[v] : k === 'steps' ? `${v.filter(x => x.trim()).length} steps` : k === 'causes' ? `${v.length} causes` : String(v);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const diff = (a, b) => [...VALUE_KEYS, ...TEXT_KEYS].filter(k => !same(a[k], b[k])).map(k => ({ k, label: LABEL[k], old: show(k, a[k]), nw: show(k, b[k]), value: VALUE_KEYS.includes(k), edited: (k === 'steps' || k === 'causes') && show(k, a[k]) === show(k, b[k]) }));
+function errors(d) {
+  const e = {};
+  for (const f of VF) { const raw = d[f.k], v = Number(raw);
+    if (raw === '' || raw === null || Number.isNaN(v)) e[f.k] = 'Enter a number.';
+    else if (f.int && !Number.isInteger(v)) e[f.k] = 'Enter a whole number.';
+    else if (v < f.min) e[f.k] = f.max ? `Enter a value from ${f.min} to ${f.max}.` : `Enter ${f.min} or more.`;
+    else if (f.max && v > f.max) e[f.k] = `Enter a value from ${f.min} to ${f.max}.`; }
+  if (!d.title.trim()) e.title = 'Enter a title. AdOps sees it as the finding’s name.';
+  if (!d.desc.trim()) e.desc = 'Enter the description.';
+  else { const bad = (d.desc.match(/\{[^}]*\}/g) || []).filter(p => !['{observed}', '{baseline}', '{window}'].includes(p)); if (bad.length) e.desc = `Unknown placeholder ${bad[0]}. Use {observed}, {baseline} or {window}.`; }
+  if (!d.steps.some(s => s.trim())) e.steps = 'Add at least one step.';
+  return e;
+}
+
+/* ---------- global screen ---------- */
+function viewGlobal() {
+  if (S.role !== 'admin') return noAccess(S.role === 'adops' ? 'AdOps has no access to global rule settings' : 'Publishers have no access to rule configuration', S.role === 'adops' ? 'AdOps switch rules on or off on each deal. Global values are shown there read-only.' : 'Rule configuration is visible to Admin and AdOps only.');
+  const on = S.G.filter(r => r.enabled).length, chg = S.G.filter(r => diff(dflt(r.code), r).length).length;
+  let h = `<div class="head"><div><p class="crumb">Global settings</p><h1>Deal Health Rules <span class="chip warn">Sample data</span></h1>
+    <p class="sub">The business-metric rules the monitoring service runs on every deal. A rule runs for a deal only when it is enabled here <b>and</b> enabled for that deal. Admin and AdOps switch rules per deal on the deal itself, on / off only.</p></div>
+    <div class="sum"><b>${S.G.length}</b> rules · <b>${on}</b> enabled · <b>${chg}</b> changed from default</div></div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === 'rules'}" data-tab="rules">Rules</button><button role="tab" aria-selected="${S.tab === 'history'}" data-tab="history">Change history</button></div>`;
+  if (S.tab === 'history') return h + auditTable(false);
+  h += `<div class="tw"><table><thead><tr><th>Rule</th><th>Metric</th><th>Trigger</th><th class="n">Min volume</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>Class</th><th>Destination</th><th class="n">Enabled</th></tr></thead><tbody>`;
+  for (const [st, about] of STAGES) {
+    const rs = S.G.filter(r => r.stage === st);
+    h += `<tr class="grp"><td colspan="9">${st}<span>${about}</span></td></tr>`;
+    for (const r of rs) { const c = diff(dflt(r.code), r).length;
+      h += `<tr class="row ${r.enabled ? '' : 'dim'}" data-edit="${r.code}" tabindex="0"><td><span class="code">${r.code}</span><span class="rname">${esc(r.title)}</span> ${c ? '<span class="chip blue">Edited</span>' : ''}</td>
+        <td>${esc(r.metric)}</td><td>${trigger(r)}</td><td class="n">${fN(r.vol)}</td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${r.cls}</td><td>${esc(r.owner)}</td>
+        <td><div class="cellsw"><span class="chip ${r.enabled ? 'on' : 'off'}">${r.enabled ? 'On' : 'Off'}</span><button class="sw" role="switch" aria-checked="${r.enabled}" aria-label="${r.enabled ? 'Disable' : 'Enable'} ${r.code}" data-gsw="${r.code}"></button></div></td></tr>`; }
+  }
+  return h + `</tbody></table></div><div class="note">${ic('info')}<span>Click a rule to change its values and the text AdOps sees in a finding. Every change is confirmed before it is saved and recorded in the change history.</span></div>`;
+}
+const noAccess = (t, s) => `<div class="noaccess"><b>${t}</b>${s}</div>`;
+
+/* ---------- drawer: edit rule ---------- */
+function openEdit(code) { S.E = { code, d: clone(rule(code)), focus: null }; drawLayer(); }
+function fieldHTML(f, d, base) {
+  return `<div class="f" data-f="${f.k}"><div class="fld"><div class="in"><label for="f-${f.k}">${f.label}</label><input id="f-${f.k}" data-k="${f.k}" inputmode="decimal" value="${esc(d[f.k])}" aria-describedby="h-${f.k}"></div>${f.unit ? `<span class="u">${f.unit}</span>` : ''}</div><span class="errm" hidden></span><span class="dflt" hidden></span><span class="help" id="h-${f.k}">${f.help}</span></div>`;
+}
+function drawerHTML() {
+  const { code, d } = S.E, g = rule(code);
+  const sel = (k, opts) => `<div class="f" data-f="${k}"><div class="fld"><div class="in"><label for="f-${k}">${LABEL[k]}</label><select id="f-${k}" data-k="${k}">${opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${d[k] === v ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select></div></div><span class="dflt" hidden></span>`;
+  return `<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t">
+    <div class="dh"><div><span class="code">${code} · ${g.stage}</span><h2 id="dr-t">${esc(g.title)} <span class="chip ${g.enabled ? 'on' : 'off'}">${g.enabled ? 'On' : 'Off'}</span></h2></div><button class="xbtn" data-close aria-label="Close">${ic('x')}</button></div>
+    <div class="db">
+      <section class="sec"><h3>Rule state</h3>
+        <div class="statebox"><button class="sw" role="switch" aria-checked="${g.enabled}" data-gsw="${code}" aria-label="Enabled for the whole exchange"></button><div><b>${g.enabled ? 'Enabled for the whole exchange' : 'Disabled for the whole exchange'}</b><br><span>${g.enabled ? `Runs on every deal where it is switched on. ${g.open} open findings on ${g.deals} deals right now.` : 'Does not run on any deal and cannot be switched on per deal.'}</span></div></div>
+        ${!g.enabled && !dflt(code).enabled ? `<div class="note warn" style="margin-top:8px">${ic('warn')}<span>${NO_DATA}</span></div>` : ''}
+      </section>
+      <section class="sec"><h3>${ic('lock')} Bound to the query</h3><p>These four are tied to the query behind the rule. Changing them here would silently break the check, so they are read-only.</p>
+        <dl class="locked"><div><dt>${ic('lock')} Finding code</dt><dd class="mono">${code}</dd></div><div><dt>${ic('lock')} Metric</dt><dd>${esc(g.metric)}</dd></div><div><dt>${ic('lock')} Direction</dt><dd>${g.dir === 'down' ? 'Down (drop below the baseline)' : 'Up (rise above the baseline)'}</dd></div><div><dt>${ic('lock')} Denominator</dt><dd>${esc(g.den)}</dd></div></dl>
+      </section>
+      <section class="sec"><h3>Values</h3><p>When the rule counts a window as breached and how long before a finding opens or closes.</p>
+        <div class="grid">${VF.map(f => fieldHTML(f, d)).join('')}${sel('cad', ['Hourly', 'Daily'])}<span class="help">How often the window advances: every completed hour or once per completed UTC day.</span></div>${sel('cls', ['Degrading', 'Underdelivering'])}<span class="help">The deal status an open finding of this rule sets.</span></div></div>
+      </section>
+      <section class="sec"><h3>What AdOps sees in a finding</h3><p>The text shown on the deal’s Performance page when this rule opens a finding. The preview below updates as you type.</p>
+        <div class="grid two">
+          <div class="f full" data-f="title"><div class="fld"><div class="in"><label for="f-title">Title</label><input id="f-title" data-k="title" value="${esc(d.title)}" maxlength="80"></div></div><span class="errm" hidden></span><span class="dflt" hidden></span></div>
+          <div class="f full" data-f="desc"><div class="fld"><div class="in"><label for="f-desc">Description template</label><textarea id="f-desc" data-k="desc" rows="2">${esc(d.desc)}</textarea></div></div><span class="errm" hidden></span>
+            <div class="ph">Insert a value: <button type="button" data-ph="{observed}">{observed}</button><button type="button" data-ph="{baseline}">{baseline}</button><button type="button" data-ph="{window}">{window}</button><span class="dflt" hidden></span></div></div>
+          ${sel('phase', Object.entries(PHASES))}<span class="help">The funnel phase shown under the title. Findings are worked from the earliest phase.</span></div>
+          ${sel('owner', OWNERS)}<span class="help">Who the finding is handed to (“Destination”).</span></div>
+          <div class="f full" data-f="steps"><label class="help" style="font-size:12px;color:var(--dp)"><b>Where to look</b> · numbered steps, in the order AdOps should check them</label>
+            <ol class="steps">${d.steps.map((s, i) => `<li><span class="num">${i + 1}</span><textarea rows="1" data-step="${i}" aria-label="Step ${i + 1}">${esc(s)}</textarea><button class="ib" data-mv="${i},-1" aria-label="Move step ${i + 1} up" ${i ? '' : 'disabled'}>${ic('up')}</button><button class="ib" data-mv="${i},1" aria-label="Move step ${i + 1} down" ${i < d.steps.length - 1 ? '' : 'disabled'}>${ic('down')}</button><button class="ib" data-rm="${i}" aria-label="Remove step ${i + 1}" ${d.steps.length > 1 ? '' : 'disabled'}>${ic('x')}</button></li>`).join('')}</ol>
+            <div><button class="btn text" data-add-step ${d.steps.length >= 8 ? 'disabled' : ''}>${ic('plus')} Add step</button></div><span class="errm" hidden></span><span class="dflt" hidden></span></div>
+          <div class="f full" data-f="causes"><label class="help" for="f-cause" style="font-size:12px;color:var(--dp)"><b>Likely causes</b> · short tags, most likely first</label>
+            <div class="tags">${d.causes.map((c, i) => `<span class="tag">${esc(c)}<button data-rc="${i}" aria-label="Remove ${esc(c)}">${ic('x')}</button></span>`).join('')}<input id="f-cause" placeholder="${d.causes.length ? 'Add a cause, press Enter' : 'Type a cause and press Enter'}" maxlength="40"></div><span class="dflt" hidden></span></div>
+        </div>
+      </section>
+      <section class="sec"><h3>Preview</h3><p>How the finding looks on a deal, with sample numbers.</p><div class="pv" id="pv"></div></section>
+    </div>
+    <div class="df"><button class="btn text" data-reset>Reset to default</button><span class="sp"></span><span class="sum" id="dr-sum"></span><button class="btn" data-close>Cancel</button><button class="btn pri" data-save>Save changes</button></div>
+  </aside>`;
+}
+function refreshDrawer() {
+  const { code, d } = S.E, g = rule(code), df = dflt(code), e = errors(d), changes = diff(g, norm(d));
+  document.querySelectorAll('.drawer [data-f]').forEach(n => { const k = n.dataset.f, er = n.querySelector('.errm'), dl = n.querySelector('.dflt');
+    n.classList.toggle('err', !!e[k]); n.classList.toggle('chg', !e[k] && !same(g[k], coerce(k, d[k])));
+    if (er) { er.hidden = !e[k]; er.textContent = e[k] || ''; }
+    if (dl) { const off = !same(df[k], coerce(k, d[k])); dl.hidden = !off; if (off) dl.innerHTML = (k === 'steps' || k === 'causes' || k === 'desc' || k === 'title') ? `Differs from the default. <button type="button" data-def="${k}">Restore default</button>` : `Default: ${esc(show(k, df[k]))}. <button type="button" data-def="${k}">Restore</button>`; } });
+  const bad = Object.keys(e).length;
+  document.querySelector('[data-save]').disabled = !!bad || !changes.length;
+  document.querySelector('[data-reset]').disabled = !diff(df, g).length && !diff(df, norm(d)).length;
+  $('dr-sum').textContent = bad ? `${bad} field${bad > 1 ? 's' : ''} to fix` : changes.length ? `${changes.length} unsaved change${changes.length > 1 ? 's' : ''}` : '';
+  const sample = { observed: g.absKind === 'pp' ? '23.8%' : g.absKind === 'cur' ? '$4.10' : '148.0K', baseline: g.absKind === 'pp' ? '9.1%' : g.absKind === 'cur' ? '$6.30' : '262.0K', window: d.cad === 'Daily' ? 'the last 2 days' : `the last ${Number(d.dwell) || 3} hourly checks` };
+  const sumText = esc(d.desc).replace(/\{(observed|baseline|window)\}/g, (m, k) => `<b>${sample[k]}</b>`);
+  $('pv').innerHTML = `<div class="pv-h"><span class="badge ${d.phase}">${d.phase}</span><div><div class="pv-t">${esc(d.title) || '<span style="color:var(--dp60)">Title</span>'} <span class="cd">${code}</span></div><div class="pv-m">${esc(g.metric)} · ${g.stage} · ${PHASES[d.phase]}</div></div></div>
+    <p class="pv-s">${sumText}</p><div class="pv-g"><div><div class="cap">Where to look</div><ol>${d.steps.filter(s => s.trim()).map(s => `<li>${esc(s)}</li>`).join('') || '<li style="color:var(--dp60)">No steps yet</li>'}</ol></div>
+    <div><div class="cap">Likely causes</div><div class="cs">${d.causes.map(c => `<span>${esc(c)}</span>`).join('') || '<span style="background:none;color:var(--dp60);padding-left:0">None</span>'}</div><div class="cap" style="margin-top:12px">Destination</div><div style="font-size:12px">${esc(d.owner)}</div></div></div>`;
+}
+const coerce = (k, v) => VF.some(f => f.k === k) ? (v === '' || Number.isNaN(Number(v)) ? v : Number(v)) : v;
+const norm = d => { const o = clone(d); VF.forEach(f => o[f.k] = Number(o[f.k])); o.steps = o.steps.map(s => s.trim()).filter(Boolean); o.title = o.title.trim(); o.desc = o.desc.trim(); return o; };
+
+/* ---------- dialogs ---------- */
+let DLG = null;
+function dialog(o) { DLG = o; drawLayer(); setTimeout(() => document.querySelector('.dlg [data-ok]')?.focus(), 0); }
+function dialogHTML() { const o = DLG; if (!o) return '';
+  return `<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dg-t"><div><h2 id="dg-t">${o.title}</h2>${o.body}<div class="act"><button class="btn" data-no>Cancel</button><button class="btn ${o.danger ? 'danger' : 'pri'}" data-ok>${o.ok}</button></div></div></div>`; }
+const diffTable = ch => `<table class="diff">${ch.map(c => `<tr><td>${c.label}</td><td>${c.edited ? '<b>Text edited</b>' : `<s>${esc(c.old)}</s> → <b>${esc(c.nw)}</b>`}</td></tr>`).join('')}</table>`;
+function consequences(ch, g) {
+  const val = ch.some(c => c.value), txt = ch.some(c => !c.value), li = [];
+  if (val) li.push(`<b>Applies from the next evaluation run</b> (${g.cad === 'Daily' ? 'tomorrow, 00:00 UTC' : 'today, 13:00 UTC'}).`, `<b>Not retroactive.</b> The ${g.open} open findings of this rule are not recomputed; they close on their own under the new values.`, `<b>Streak counters reset</b> for this rule on every deal, so a streak counted under the old values does not carry over.`);
+  if (txt) li.push(val ? 'The new text shows on findings from the same run.' : '<b>Text only.</b> Thresholds and streak counters are not touched. The new text shows on open and new findings from the next run.');
+  return `<ul>${li.map(x => `<li>${x}</li>`).join('')}</ul>`;
+}
+function askSave() { const { code, d } = S.E, g = rule(code), nd = norm(d), ch = diff(g, nd);
+  dialog({ title: `Save changes to ${code}?`, ok: 'Save changes', body: `<p>${ch.length} change${ch.length > 1 ? 's' : ''} for the whole exchange:</p>${diffTable(ch)}${consequences(ch, g)}`,
+    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Text edited' : c.nw)); Object.assign(g, nd, { enabled: g.enabled, open: g.open, deals: g.deals }); S.E = null; toast(`${code} saved. Changes apply from the next run.`); } }); }
+function askReset() { const { code } = S.E, g = rule(code), df = dflt(code), ch = diff(g, df);
+  if (!ch.length) { S.E.d = clone(g); drawLayer(); return; }
+  dialog({ title: `Reset ${code} to default?`, ok: 'Reset to default', body: `<p>The seeded values come back for this rule. On / off is not changed.</p>${diffTable(ch)}${consequences(ch, g)}`,
+    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Default text' : c.nw)); Object.assign(g, clone(df), { enabled: g.enabled, open: g.open, deals: g.deals }); if (S.E) S.E.d = clone(g); toast(`${code} reset to default.`); } }); }
+function askGlobalSwitch(code) { const g = rule(code);
+  if (g.enabled) dialog({ title: `Disable ${code} for every deal?`, danger: 1, ok: 'Disable rule', body: `<p>“${esc(g.title)}” stops running on all deals.</p><ul class="red"><li><b>${g.open} open finding${g.open === 1 ? '' : 's'} on ${g.deals} deal${g.deals === 1 ? '' : 's'} will close</b> with the reason RuleDisabled.</li><li>The status of those deals is recomputed right away, so some may leave Degrading.</li><li>Per-deal switches keep their position but show the rule as “Off globally” and cannot be changed.</li></ul>`,
+    yes() { log('Global', code, 'Enabled', 'On', 'Off'); g.enabled = false; g.open = 0; g.deals = 0; delete S.dealOpen[code]; toast(`${code} disabled. Open findings closed as RuleDisabled.`); } });
+  else dialog({ title: `Enable ${code} for every deal?`, ok: 'Enable rule', body: `<p>“${esc(g.title)}” starts running on every deal where it is switched on.</p>${!dflt(code).enabled ? `<div class="note warn" style="margin-bottom:12px">${ic('warn')}<span>This rule ships disabled because its input data is not available yet. Enable it only after the funnel data feeds the rule, otherwise it checks against missing data.</span></div>` : ''}<ul><li><b>Counters start from zero.</b></li><li>A finding opens only after a full dwell streak: ${g.dwell} breached ${g.cad === 'Daily' ? 'days' : 'hourly windows'} in a row.</li><li>Deals where the rule is switched off stay off.</li></ul>`,
+    yes() { log('Global', code, 'Enabled', 'Off', 'On'); g.enabled = true; toast(`${code} enabled. Counters start from zero.`); } }); }
+function setDeal(code, on) { log('Deal', code, 'Enabled for this deal', on ? 'Off' : 'On', on ? 'On' : 'Off'); S.deal[code] = on; if (!on) delete S.dealOpen[code]; }
+function askDealSwitch(code) { const g = rule(code), on = S.deal[code], n = S.dealOpen[code] || 0;
+  if (on && n) dialog({ title: `Turn off ${code} for this deal?`, danger: 1, ok: 'Turn off', body: `<p>“${esc(g.title)}” stops running for <b>${DEALS[0]}</b> only.</p><ul class="red"><li><b>${n} open finding on this deal will close</b> with the reason RuleDisabled.</li><li>The deal status is recomputed right away.</li></ul>`, yes() { setDeal(code, false); toast('Rule turned off for this deal. Its open finding closed.'); } });
+  else { setDeal(code, !on); toast(on ? 'Rule turned off for this deal.' : 'Rule turned on for this deal. Counters start from zero.'); render(); } }
+function askDealBulk(on) { const list = S.G.filter(r => r.enabled && S.deal[r.code] !== on), n = list.reduce((a, r) => a + (S.dealOpen[r.code] || 0), 0);
+  if (!list.length) return toast(on ? 'All available rules are already on.' : 'All rules are already off.');
+  if (on) { list.forEach(r => setDeal(r.code, true)); toast(`${list.length} rule${list.length > 1 ? 's' : ''} turned on for this deal.`); return render(); }
+  dialog({ title: 'Turn off all rules for this deal?', danger: 1, ok: `Turn off ${list.length} rules`, body: `<p><b>${DEALS[0]}</b> will have no health monitoring at all.</p><ul class="red"><li><b>${n} open finding${n === 1 ? '' : 's'} on this deal will close</b> with the reason RuleDisabled.</li><li>The deal status is recomputed right away.</li></ul>`, yes() { list.forEach(r => setDeal(r.code, false)); toast('All rules turned off for this deal.'); } }); }
+
+/* ---------- deal create form ---------- */
+function viewCreate() {
+  if (S.role === 'publisher') return noAccess('Publishers have no access to rule configuration', 'The health rules section is not shown on their deal form.');
+  const avail = S.G.filter(r => r.enabled), will = avail.filter(r => S.create[r.code]).length;
+  let h = `<div class="head"><div><p class="crumb">Deals / New deal</p><h1>Create deal</h1><p class="sub">Only the new section is live in this prototype; the other fields of the form are greyed out.</p></div></div>
+  <div class="fake">${['Deal name', 'Publisher', 'DSP', 'Start date', 'End date', 'Floor price'].map(l => `<div class="fld"><div class="in"><label>${l}</label><input value="—" tabindex="-1"></div></div>`).join('')}</div>
+  <section class="card"><div class="card-h"><div><h2>Health rules</h2><p class="sub" style="margin-top:4px">Checks the monitoring service runs on this deal. All are on by default. You switch rules on or off; their values are set globally${S.role === 'admin' ? '' : ' by Admin'}.</p></div>
+    <div style="display:flex;align-items:center;gap:8px"><span class="sum"><b>${will}</b> of ${S.G.length} will run</span><button class="btn text" data-call="1">Select all</button><button class="btn text" data-call="0">Clear all</button></div></div><div class="rl">`;
+  for (const [st] of STAGES) { h += `<div class="g">${st}</div>`;
+    for (const r of S.G.filter(x => x.stage === st)) h += r.enabled
+      ? `<label class="r"><input type="checkbox" data-cc="${r.code}" ${S.create[r.code] ? 'checked' : ''}><span><span class="rname">${esc(r.title)}</span><span class="code">${r.code}</span></span><span class="tr">${esc(r.metric)} ${trigger(r)}</span><span class="chip ${S.create[r.code] ? 'on' : 'off'}">${S.create[r.code] ? 'Will run' : 'Off for this deal'}</span></label>`
+      : `<label class="r na"><input type="checkbox" disabled aria-label="${r.code}, off globally"><span><span class="rname">${esc(r.title)}</span><span class="code">${r.code}</span><span class="why">Off globally, so it cannot be switched on here. It starts for this deal as soon as Admin enables it.</span></span><span class="tr">${esc(r.metric)} ${trigger(r)}</span><span class="chip lock">${ic('lock')} Off globally</span></label>`; }
+  return h + `</div>${will === 0 ? `<div class="note warn">${ic('warn')}<span>No rule is selected. This deal will have no health monitoring.</span></div>` : ''}</section>
+  <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn">Cancel</button><button class="btn pri" data-create>Create deal</button></div>`;
+}
+
+/* ---------- deal page ---------- */
+function viewDeal() {
+  if (S.role === 'publisher') return noAccess('Publishers have no access to rule configuration', 'The Health rules section is not shown on their deal page.');
+  const run = S.G.filter(r => r.enabled && S.deal[r.code]).length, offD = S.G.filter(r => r.enabled && !S.deal[r.code]).length, offG = S.G.filter(r => !r.enabled).length;
+  let h = `<div class="head"><div><p class="crumb">Deals / ${DEALS[0]} / Settings</p><h1>Health rules</h1><p class="sub">Which checks run for this deal. A rule runs only when it is enabled globally and switched on here. You switch rules on or off; values are the same for every deal${S.role === 'admin' ? ' and are changed in Global settings' : ' and are set by Admin'}.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-hist>${ic('clock')} Change history</button>${S.role === 'admin' ? `<button class="btn" data-goto="global">${ic('edit')} Edit values in Global settings</button>` : ''}</div></div>
+  <div class="card-h"><div class="sum"><span class="chip on">${run} running</span> <span class="chip off">${offD} off for this deal</span> <span class="chip lock">${ic('lock')} ${offG} off globally</span></div>
+    <div style="display:flex;gap:4px"><button class="btn text" data-bulk="1">Turn all on</button><button class="btn text" data-bulk="0">Turn all off</button></div></div>
+  <div class="tw"><table><thead><tr><th>Rule</th><th>Trigger (global, read-only)</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>State for this deal</th><th class="n">On for this deal</th></tr></thead><tbody>`;
+  for (const [st] of STAGES) { h += `<tr class="grp"><td colspan="6">${st}</td></tr>`;
+    for (const r of S.G.filter(x => x.stage === st)) { const on = S.deal[r.code], eff = r.enabled && on;
+      const state = !r.enabled ? `<span class="chip lock">${ic('lock')} Not running</span><span class="why">Disabled globally${dflt(r.code).enabled ? ' by Admin' : ': input data is not available yet'}. Cannot be switched on for one deal.</span>`
+        : on ? `<span class="chip on">Running</span><span class="why">Enabled for this deal${S.dealOpen[r.code] ? ` · ${S.dealOpen[r.code]} open finding` : ''}</span>` : `<span class="chip off">Not running</span><span class="why">Disabled for this deal</span>`;
+      h += `<tr class="${eff ? '' : 'dim'}"><td><span class="code">${r.code}</span><span class="rname">${esc(r.title)}</span></td><td>${esc(r.metric)} ${trigger(r)}<span class="why">min volume ${fN(r.vol)} · ${r.cls}</span></td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${state}</td>
+        <td><div class="cellsw"><button class="sw" role="switch" aria-checked="${r.enabled && on}" ${r.enabled ? '' : 'disabled title="Disabled globally"'} aria-label="${r.code} for this deal" data-dsw="${r.code}"></button></div></td></tr>`; } }
+  return h + `</tbody></table></div>`;
+}
+
+/* ---------- audit ---------- */
+function auditTable(forDeal) {
+  const f = S.af, opt = (k, list) => `<div class="fld"><div class="in"><label for="af-${k}">${list[0]}</label><select id="af-${k}" data-af="${k}">${list[1].map(([v, t]) => `<option value="${esc(v)}" ${f[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`;
+  let rows = S.audit.filter(a => (forDeal ? (a.scope === 'Global' ? f.scope !== 'deal' : a.deal === DEALS[0] && f.scope !== 'global') : (f.scope === 'all' || a.scope.toLowerCase() === f.scope) && (f.deal === 'all' || a.deal === f.deal))
+    && (f.rule === 'all' || a.rule === f.rule) && (f.who === 'all' || a.who === f.who) && (f.field === 'all' || (f.field === 'state' ? a.field.startsWith('Enabled') : f.field === 'text' ? ['Title', 'Description template', 'Phase', 'Destination (owner)', 'Where to look', 'Likely causes'].includes(a.field) : !a.field.startsWith('Enabled') && !['Title', 'Description template', 'Phase', 'Destination (owner)', 'Where to look', 'Likely causes'].includes(a.field)))
+    && (f.period === 'all' || NOW - a.t <= f.period * 86400e3));
+  let h = `<div class="filters">${opt('scope', ['Scope', forDeal ? [['all', 'This deal + global'], ['deal', 'This deal only'], ['global', 'Global only']] : [['all', 'All'], ['global', 'Global'], ['deal', 'Per deal']]])}
+    ${opt('rule', ['Rule', [['all', 'All rules'], ...S.G.map(r => [r.code, r.code])]])}${forDeal ? '' : opt('deal', ['Deal', [['all', 'All deals'], ...DEALS.map(d => [d, d])]])}
+    ${opt('field', ['Change', [['all', 'Any change'], ['state', 'On / off'], ['value', 'Values'], ['text', 'AdOps text']]])}${opt('who', ['Changed by', [['all', 'Anyone'], ...USERS.map(u => [u, u])]])}${opt('period', ['Period', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['all', 'All time']]])}
+    <span class="sum" style="margin-left:auto"><b>${rows.length}</b> change${rows.length === 1 ? '' : 's'}</span></div>`;
+  if (!rows.length) return h + `<div class="empty">No changes match these filters.</div>`;
+  h += `<div class="tw"><table style="min-width:820px"><thead><tr><th>When (UTC)</th><th>Changed by</th><th>Scope</th>${forDeal ? '' : '<th>Deal</th>'}<th>Rule</th><th>Field</th><th>Old → new</th></tr></thead><tbody>`;
+  for (const a of rows) h += `<tr><td style="white-space:nowrap">${fT(a.t)}</td><td>${esc(a.who)}</td><td><span class="chip ${a.scope === 'Global' ? 'blue' : ''}">${a.scope === 'Global' ? 'Global' : forDeal ? 'This deal' : 'Deal'}</span></td>${forDeal ? '' : `<td>${esc(a.deal) || '<span style="color:var(--dp60)">All deals</span>'}</td>`}<td><span class="code" style="color:var(--dp)">${a.rule}</span></td><td>${esc(a.field)}</td><td><span class="old">${esc(a.old)}</span> → <b style="font-weight:600">${esc(a.nw)}</b></td></tr>`;
+  return h + '</tbody></table></div>';
+}
+const histHTML = () => `<div class="scrim" data-close></div><aside class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="hs-t"><div class="dh"><div><span class="code">${DEALS[0]}</span><h2 id="hs-t">Rule change history</h2></div><button class="xbtn" data-close aria-label="Close">${ic('x')}</button></div>
+  <div class="db"><div class="note">${ic('info')}<span>Shows this deal’s on / off changes together with global changes to the rules, because either can change the deal’s status.</span></div>${auditTable(true)}</div></aside>`;
+
+/* ---------- render ---------- */
+function render() {
+  document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.view));
+  document.querySelectorAll('#roles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === S.role));
+  $('app').innerHTML = S.view === 'global' ? viewGlobal() : S.view === 'create' ? viewCreate() : viewDeal();
+  drawLayer();
+}
+function drawLayer() {
+  const sc = document.querySelector('.drawer .db')?.scrollTop || 0;
+  $('layer').innerHTML = (S.E ? drawerHTML() : S.hist ? histHTML() : '') + dialogHTML();
+  document.body.style.overflow = (S.E || S.hist || DLG) ? 'hidden' : '';
+  if (S.E) { refreshDrawer(); grow(); const db = document.querySelector('.drawer .db'); if (db) db.scrollTop = sc; if (S.E.focus) { const n = document.querySelector(S.E.focus); n?.focus(); S.E.focus = null; } }
+  else if (S.hist) { const db = document.querySelector('.drawer .db'); if (db) db.scrollTop = sc; }
+}
+const dirty = () => S.E && diff(rule(S.E.code), norm(S.E.d)).length;
+const grow = () => document.querySelectorAll('.steps textarea').forEach(a => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 2 + 'px'; });
+function closeDrawer() {
+  if (dirty()) return dialog({ title: 'Discard unsaved changes?', danger: 1, ok: 'Discard', body: `<p>Your changes to ${S.E.code} are not saved yet.</p>`, yes() { S.E = null; } });
+  S.E = null; S.hist = null; drawLayer();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target, c = s => t.closest(s);
+  let b;
+  if (DLG) { if (c('[data-ok]')) { const y = DLG.yes; DLG = null; y(); render(); } else if (c('[data-no]') || t.classList.contains('dlg')) { DLG = null; drawLayer(); } return; }
+  if ((b = c('#views button'))) { S.view = b.dataset.v; S.E = S.hist = null; return render(); }
+  if ((b = c('#roles button'))) { S.role = b.dataset.r; S.E = S.hist = null; return render(); }
+  if ((b = c('[data-tab]'))) { S.tab = b.dataset.tab; return render(); }
+  if ((b = c('[data-gsw]'))) return askGlobalSwitch(b.dataset.gsw);
+  if ((b = c('[data-dsw]'))) return askDealSwitch(b.dataset.dsw);
+  if ((b = c('[data-bulk]'))) return askDealBulk(b.dataset.bulk === '1');
+  if ((b = c('[data-call]'))) { S.G.filter(r => r.enabled).forEach(r => S.create[r.code] = b.dataset.call === '1'); return render(); }
+  if (c('[data-create]')) return toast('Prototype: the deal would be created with the selected rules.');
+  if (c('[data-hist]')) { S.hist = true; S.af = { scope: 'all', rule: 'all', deal: 'all', who: 'all', field: 'all', period: '30' }; return drawLayer(); }
+  if ((b = c('[data-goto]'))) { S.view = b.dataset.goto; S.tab = 'rules'; return render(); }
+  if (c('[data-close]')) return closeDrawer();
+  if (S.E) { const d = S.E.d;
+    if (c('[data-save]')) return askSave();
+    if (c('[data-reset]')) return askReset();
+    if ((b = c('[data-def]'))) { d[b.dataset.def] = clone(dflt(S.E.code)[b.dataset.def]); return drawLayer(); }
+    if ((b = c('[data-ph]'))) { const ta = $('f-desc'), p = ta.selectionStart ?? ta.value.length; d.desc = ta.value.slice(0, p) + b.dataset.ph + ta.value.slice(ta.selectionEnd ?? p); S.E.focus = '#f-desc'; return drawLayer(); }
+    if (c('[data-add-step]')) { d.steps.push(''); S.E.focus = `[data-step="${d.steps.length - 1}"]`; return drawLayer(); }
+    if ((b = c('[data-rm]'))) { d.steps.splice(+b.dataset.rm, 1); return drawLayer(); }
+    if ((b = c('[data-mv]'))) { const [i, by] = b.dataset.mv.split(',').map(Number); [d.steps[i], d.steps[i + by]] = [d.steps[i + by], d.steps[i]]; S.E.focus = `[data-mv="${i + by},${by}"]:not(:disabled), [data-step="${i + by}"]`; return drawLayer(); }
+    if ((b = c('[data-rc]'))) { d.causes.splice(+b.dataset.rc, 1); S.E.focus = '#f-cause'; return drawLayer(); }
+    return; }
+  if ((b = c('[data-edit]'))) return openEdit(b.dataset.edit);
+});
+document.addEventListener('input', e => { const t = e.target;
+  if (S.E) { if (t.dataset.k) { S.E.d[t.dataset.k] = t.value; refreshDrawer(); } else if (t.dataset.step !== undefined) { S.E.d.steps[+t.dataset.step] = t.value; grow(); refreshDrawer(); } } });
+document.addEventListener('change', e => { const t = e.target;
+  if (t.dataset.cc) { S.create[t.dataset.cc] = t.checked; render(); }
+  if (t.dataset.af) { S.af[t.dataset.af] = t.value; S.hist ? drawLayer() : render(); } });
+document.addEventListener('keydown', e => { const t = e.target;
+  if (e.key === 'Escape') { if (DLG) { DLG = null; drawLayer(); } else if (S.E || S.hist) closeDrawer(); }
+  if (e.key === 'Enter' && t.dataset && t.dataset.edit && !DLG) openEdit(t.dataset.edit);
+  if (t.id === 'f-cause' && S.E) { const d = S.E.d;
+    if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); const v = t.value.trim(); if (v && !d.causes.includes(v) && d.causes.length < 8) { d.causes.push(v); S.E.focus = '#f-cause'; drawLayer(); } }
+    else if (e.key === 'Backspace' && !t.value && d.causes.length) { d.causes.pop(); S.E.focus = '#f-cause'; drawLayer(); } }
+  if (e.key === 'Enter' && t.dataset && t.dataset.step !== undefined && !e.shiftKey) { e.preventDefault(); const i = +t.dataset.step; if (S.E.d.steps.length < 8) { S.E.d.steps.splice(i + 1, 0, ''); S.E.focus = `[data-step="${i + 1}"]`; drawLayer(); } } });
+render();
+</script>
+</body>
+</html>
