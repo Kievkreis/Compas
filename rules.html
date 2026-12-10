@@ -42,7 +42,7 @@ input,textarea{caret-color:var(--purple)}
 .block{background:var(--surface);border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:24px}
 .where{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--dp80)}
 .seg{display:inline-flex;padding:2px;gap:2px;background:var(--surface);border:1px solid var(--dp20);border-radius:8px}
-.seg button{height:26px;padding:0 10px;border:0;border-radius:6px;background:none;font-size:12px;font-weight:500;color:var(--dp80);white-space:nowrap}
+.seg button{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:0;border-radius:6px;background:none;font-size:12px;font-weight:500;color:var(--dp80);white-space:nowrap}
 .seg button:hover{background:var(--soft)}
 .seg button[aria-pressed="true"]{background:var(--purple10);color:var(--purple);font-weight:600}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 24px;flex-wrap:wrap}
@@ -50,8 +50,9 @@ h1{margin:0;font-size:24px;line-height:29px;font-weight:900;color:#000;display:f
 h2{margin:0;font-size:16px;line-height:20px;font-weight:900}
 .sub{margin:8px 0 0;font-size:12px;line-height:17px;color:var(--dp80);max-width:92ch}
 .crumb{font-size:12px;color:var(--dp80);margin:0 0 6px}
-.chip{display:inline-flex;align-items:center;gap:4px;border-radius:100px;padding:3px 10px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;background:#EFEFEF;color:#5A605D}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:100px;height:22px;padding:0 10px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;background:#EFEFEF;color:#5A605D}
 .chip .ic{width:12px;height:12px}
+.tb{display:inline-block;text-box:trim-both cap alphabetic}
 .chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .chip.on{background:var(--ok10);color:var(--ok)}
 .chip.off{background:#EFEFEF;color:#5A605D}
@@ -97,7 +98,7 @@ tr.grp+tr td{border-top:0}
 tr.row{cursor:pointer}
 tr.row:hover td{background:var(--soft)}
 tr.dim td:not(:last-child){opacity:.55}
-.code{display:inline-block;font-size:10px;line-height:14px;font-weight:500;background:var(--blue10);color:var(--dp80);border-radius:4px;padding:3px 8px;letter-spacing:.02em;white-space:nowrap}
+.code{display:inline-flex;align-items:center;height:20px;font-size:10px;line-height:14px;font-weight:500;background:var(--blue10);color:var(--dp80);border-radius:4px;padding:0 8px;letter-spacing:.02em;white-space:nowrap}
 .rc{display:flex;align-items:center;gap:12px;min-width:0}
 .rx{display:flex;flex-direction:column;gap:4px;min-width:0}
 .rt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
@@ -154,7 +155,7 @@ tr.dim td:not(:last-child){opacity:.55}
 .statebox b{font-weight:600}
 .statebox span{font-size:12px;color:var(--dp80)}
 .ph{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--dp60)}
-.ph button{border:1px solid var(--dp20);background:var(--surface);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--dp80)}
+.ph button{display:inline-flex;align-items:center;height:22px;border:1px solid var(--dp20);background:var(--surface);border-radius:6px;padding:0 8px;font-size:11px;color:var(--dp80)}
 .ph button:hover{background:var(--bg)}
 .steps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
 .steps li{display:flex;gap:6px;align-items:flex-start}
@@ -166,7 +167,7 @@ tr.dim td:not(:last-child){opacity:.55}
 .ib:disabled{opacity:.3;cursor:default}
 .tags{display:flex;flex-wrap:wrap;gap:6px;border:1px solid var(--dp20);border-radius:8px;padding:6px 8px;align-items:center}
 .tags:focus-within{border-color:var(--purple)}
-.tag{display:inline-flex;align-items:center;gap:4px;background:var(--blue10);border-radius:6px;padding:4px 6px 4px 8px;font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--blue10);border-radius:6px;height:24px;padding:0 6px 0 8px;font-size:12px}
 .tag button{border:0;background:none;padding:0;width:16px;height:16px;display:grid;place-items:center;color:var(--dp60);border-radius:4px}
 .tag button:hover{background:#fff;color:var(--dp)}
 .tags input{flex:1;min-width:140px;border:0;outline:0;font-size:13px;height:24px}
@@ -182,7 +183,7 @@ tr.dim td:not(:last-child){opacity:.55}
 .cap{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dp80);margin-bottom:8px}
 .pv ol{margin:0;padding-left:18px;font-size:12px;display:flex;flex-direction:column;gap:8px}
 .pv .cs{display:flex;flex-wrap:wrap;gap:6px}
-.pv .cs span{background:var(--blue10);border-radius:6px;padding:4px 8px;font-size:12px}
+.pv .cs span{display:inline-flex;align-items:center;height:24px;background:var(--blue10);border-radius:6px;padding:0 8px;font-size:12px}
 /* dialog */
 .dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(35,41,81,.4);padding:16px}
 .dlg>div{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--surface);border-radius:12px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,.18);outline:0}
@@ -438,6 +439,7 @@ function refreshDrawer() {
   $('pv').innerHTML = `<div class="pv-h"><span class="badge ${d.phase}">${d.phase}</span><div><div class="pv-t">${esc(d.title) || '<span style="color:var(--dp60)">Title</span>'} <span class="code">${code}</span></div><div class="pv-m">${esc(g.metric)} · ${g.stage} · ${PHASES[d.phase]}</div></div></div>
     <p class="pv-s">${sumText}</p><div class="pv-g"><div><div class="cap">Where to look</div><ol>${d.steps.filter(s => s.trim()).map(s => `<li>${esc(s)}</li>`).join('') || '<li style="color:var(--dp60)">No steps yet</li>'}</ol></div>
     <div><div class="cap">Likely causes</div><div class="cs">${d.causes.map(c => `<span>${esc(c)}</span>`).join('') || '<span style="background:none;color:var(--dp60);padding-left:0">None</span>'}</div><div class="cap" style="margin-top:12px">Owner</div><div style="font-size:12px">${esc(d.owner)}</div></div></div>`;
+  tb($('pv'));
 }
 const coerce = (k, v) => VF.some(f => f.k === k) ? (v === '' || Number.isNaN(Number(v)) ? v : Number(v)) : v;
 const norm = d => { const o = clone(d); VF.forEach(f => o[f.k] = Number(o[f.k])); o.steps = o.steps.map(s => s.trim()).filter(Boolean); o.title = o.title.trim(); o.desc = o.desc.trim(); return o; };
@@ -540,7 +542,9 @@ function drawLayer() {
   document.body.style.overflow = (S.E || S.hist || DLG) ? 'hidden' : '';
   if (S.E) { refreshDrawer(); grow(); const db = document.querySelector('.drawer .db'); if (db) db.scrollTop = sc; if (S.E.focus) { const n = document.querySelector(S.E.focus); n?.focus(); S.E.focus = null; } }
   else if (S.hist) { const db = document.querySelector('.drawer .db'); if (db) db.scrollTop = sc; }
+  tb();
 }
+function tb(root = document) { root.querySelectorAll('.btn,.chip,.badge,.code,.dnav a,.tag,.seg button,.pv .cs span,.ph button').forEach(el => [...el.childNodes].forEach(n => { if (n.nodeType === 3 && n.nodeValue.trim()) { const sp = document.createElement('span'); sp.className = 'tb'; sp.textContent = n.nodeValue.trim(); el.replaceChild(sp, n); } })); }
 const dirty = () => S.E && diff(rule(S.E.code), norm(S.E.d)).length;
 const grow = () => document.querySelectorAll('.steps textarea').forEach(a => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 2 + 'px'; });
 function closeDrawer() {
