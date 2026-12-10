@@ -21,7 +21,7 @@
 :root{
   --dp:#232951;--dp80:#4F5474;--dp60:#7B7F97;--dp20:#D3D4DC;--dp10:#E9E9ED;
   --purple:#562E76;--purple80:#6F4A8C;--purple10:#EEEAF1;--blue:#3195C5;--blue10:#EAF4F9;
-  --red:#CF1818;--red10:#FAE8E8;--ok:#2B8A37;--ok10:#E6F4E8;--warn:#7A4B00;--warn10:#FFF6DD;
+  --red:#CF1818;--red10:#FAE8E8;--ok:#2B8A37;--ok10:#ECF8ED;--warn:#7A4B00;--warn10:#FFF6DD;
   --bg:#F3F4F9;--surface:#fff;--soft:#F8F8F9;
   --font:"Kentledge","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -30,6 +30,8 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--dp);font:400 14px/1.4 var(--font);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+::selection{background:var(--purple10);color:var(--dp)}
+input,textarea{caret-color:var(--purple)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .page{max-width:2200px;margin:0 auto;padding:24px 16px}
 .dnav{display:flex;gap:4px;margin:0 0 12px;padding:4px;background:var(--surface);border-radius:12px;width:max-content;max-width:100%}
@@ -40,26 +42,29 @@ button{cursor:pointer}
 .block{background:var(--surface);border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:24px}
 .where{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;color:var(--dp80)}
 .seg{display:inline-flex;padding:2px;gap:2px;background:var(--surface);border:1px solid var(--dp20);border-radius:8px}
-.seg button{height:28px;padding:0 10px;border:0;border-radius:6px;background:none;font-size:12px;font-weight:500;color:var(--dp80)}
+.seg button{height:26px;padding:0 10px;border:0;border-radius:6px;background:none;font-size:12px;font-weight:500;color:var(--dp80);white-space:nowrap}
 .seg button:hover{background:var(--soft)}
-.seg button[aria-pressed="true"]{background:var(--blue10);color:var(--dp);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--purple10);color:var(--purple);font-weight:600}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px 24px;flex-wrap:wrap}
 h1{margin:0;font-size:24px;line-height:29px;font-weight:900;color:#000;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h2{margin:0;font-size:16px;line-height:20px;font-weight:900}
 .sub{margin:8px 0 0;font-size:12px;line-height:17px;color:var(--dp80);max-width:92ch}
-.crumb{font-size:12px;color:var(--dp60);margin:0 0 6px}
-.chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;background:var(--dp10);color:var(--dp80)}
+.crumb{font-size:12px;color:var(--dp80);margin:0 0 6px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:100px;padding:3px 10px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;background:#EFEFEF;color:#5A605D}
+.chip .ic{width:12px;height:12px}
+.chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .chip.on{background:var(--ok10);color:var(--ok)}
-.chip.off{background:var(--dp10);color:var(--dp80)}
+.chip.off{background:#EFEFEF;color:#5A605D}
+.chip.under{background:#FAF6E8;color:#9E7201}
 .chip.red{background:var(--red10);color:var(--red)}
 .chip.warn{background:var(--warn10);color:var(--warn)}
 .chip.blue{background:var(--blue10);color:var(--dp)}
-.chip.lock{background:var(--soft);color:var(--dp60);border:1px dashed var(--dp20)}
+.chip.lock{background:#EFEFEF;color:#5A605D}
 .sum{font-size:12px;color:var(--dp80)}
 .sum b{color:var(--dp);font-weight:600}
 .tabs{display:flex;gap:24px;border-bottom:1px solid var(--dp10)}
 .tabs button{padding:0 0 10px;border:0;background:none;font-size:14px;font-weight:500;color:var(--dp80);border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected="true"]{color:var(--dp);font-weight:700;border-color:var(--purple)}
+.tabs button[aria-selected="true"]{color:var(--purple);font-weight:600;border-color:var(--purple)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--purple);background:var(--surface);color:var(--purple);font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,transform .1s}
 .btn:hover{background:var(--purple10)}
 .btn:active:not(:disabled){transform:scale(.97)}
@@ -77,9 +82,13 @@ h2{margin:0;font-size:16px;line-height:20px;font-weight:900}
 .sw:disabled{opacity:.5;cursor:not-allowed}
 /* tables */
 .tw{overflow-x:auto;margin:0 -8px}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:980px}
-th{font-size:11px;font-weight:500;color:var(--dp60);text-align:left;padding:8px;white-space:nowrap}
-td{padding:10px 8px;border-top:1px solid var(--dp10);vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:1040px}
+th{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dp80);text-align:left;padding:8px;white-space:nowrap}
+td{padding:12px 8px;border-top:1px solid var(--dp10);vertical-align:middle}
+td b{font-weight:600}
+.dealt th:first-child{width:38%}
+.dealt .why{white-space:nowrap}
+td .sec2{color:var(--dp80)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.grp td{background:var(--soft);border-top:0;padding:8px;font-size:12px;font-weight:700}
 tr.grp td span{font-weight:400;color:var(--dp60);margin-left:8px}
@@ -87,11 +96,14 @@ tr.grp td:first-child{border-radius:8px 0 0 8px}tr.grp td:last-child{border-radi
 tr.grp+tr td{border-top:0}
 tr.row{cursor:pointer}
 tr.row:hover td{background:var(--soft)}
-tr.dim td:not(:last-child){color:var(--dp60)}
-.code{font-size:11px;letter-spacing:.02em;color:var(--dp60);display:block}
-.rname{font-weight:500;color:var(--dp)}
-tr.dim .rname{color:var(--dp80)}
-.why{font-size:11px;color:var(--dp60);display:block;margin-top:2px}
+tr.dim td:not(:last-child){opacity:.55}
+.code{display:inline-block;font-size:10px;line-height:14px;font-weight:500;background:var(--blue10);color:var(--dp80);border-radius:4px;padding:3px 8px;letter-spacing:.02em;white-space:nowrap}
+.rc{display:flex;align-items:center;gap:12px;min-width:0}
+.rx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.meta{font-size:12px;color:var(--dp80)}
+.lbl{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dp80)}
+.why{font-size:12px;color:var(--dp80);display:block;margin-top:4px}
 .cellsw{display:flex;align-items:center;justify-content:flex-end;gap:10px}
 /* notes */
 .note{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:12px;line-height:17px;color:var(--dp80)}
@@ -103,20 +115,21 @@ tr.dim .rname{color:var(--dp80)}
 .noaccess b{display:block;font-size:16px;font-weight:900;color:var(--dp);margin-bottom:6px}
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(35,41,81,.32);z-index:20}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);background:var(--surface);z-index:21;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(35,41,81,.14)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);background:var(--surface);z-index:21;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.12)}
 .drawer.wide{width:min(1040px,100vw)}
 .dh{padding:20px 24px 16px;border-bottom:1px solid var(--dp10);display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.dh h2{font-size:18px;line-height:24px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dh h2{font-size:18px;line-height:24px;font-weight:900;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.dh .rc{align-items:flex-start}
 .db{flex:1;overflow:auto;padding:20px 24px 28px;display:flex;flex-direction:column;gap:24px}
 .df{padding:14px 24px;border-top:1px solid var(--dp10);display:flex;align-items:center;gap:8px}
 .df .sp{flex:1}
 .xbtn{width:32px;height:32px;border:0;border-radius:8px;background:none;display:grid;place-items:center;color:var(--dp80);flex:none}
 .xbtn:hover{background:var(--bg)}
-.sec h3{margin:0 0 4px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sec h3{margin:0 0 4px;font-size:16px;line-height:1.2;font-weight:900;display:flex;align-items:center;gap:8px}
 .sec>p{margin:0 0 12px;font-size:12px;line-height:17px;color:var(--dp80)}
 .locked{background:var(--soft);border:1px dashed var(--dp20);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
-.locked dt{font-size:11px;color:var(--dp60);display:flex;align-items:center;gap:4px}
-.locked dd{margin:2px 0 0;font-size:13px;color:var(--dp80)}
+.locked dt{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dp80);display:flex;align-items:center;gap:4px}
+.locked dd{margin:4px 0 0;font-size:14px;color:var(--dp)}
 .locked dd.mono{font-size:12px;letter-spacing:.02em}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -125,17 +138,18 @@ tr.dim .rname{color:var(--dp80)}
 .fld{display:flex;align-items:center;gap:6px;border:1px solid var(--dp20);border-radius:8px;background:var(--surface);padding:5px 12px 6px;position:relative}
 .fld:focus-within{border-color:var(--purple)}
 .fld .in{flex:1;min-width:0}
-.fld label{display:block;font-size:11px;line-height:14px;color:var(--dp60)}
+.fld label{display:block;font-size:11px;line-height:14px;color:var(--dp80)}
 .fld input,.fld select,.fld textarea{display:block;width:100%;border:0;outline:0;background:none;padding:0;font-size:14px;line-height:20px;font-weight:500}
 .fld textarea{resize:vertical;min-height:40px;font-weight:400}
-.fld select{appearance:none;padding-right:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23232951' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 2px center}
+.fld select{appearance:none;padding-right:22px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23232951' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0 center}
 .fld .u{font-size:13px;color:var(--dp60)}
 .f.err .fld{border-color:var(--red)}
 .f.chg .fld{border-color:var(--blue);background:#FBFDFE}
-.help{font-size:11px;line-height:15px;color:var(--dp60)}
-.errm{font-size:11px;line-height:15px;color:var(--red);font-weight:500}
-.dflt{font-size:11px;color:var(--blue);font-weight:500}
-.dflt button{border:0;background:none;padding:0;color:var(--purple);font-weight:600;text-decoration:underline;font-size:11px}
+.help{font-size:12px;line-height:16px;color:var(--dp80)}
+.errm{font-size:12px;line-height:16px;color:var(--red);font-weight:500}
+.dflt{font-size:12px;line-height:16px;color:var(--dp80)}
+.dflt button{border:0;background:none;padding:0;color:var(--blue);font-weight:600;font-size:12px}
+.dflt button:hover{text-decoration:underline}
 .statebox{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--dp10);border-radius:10px}
 .statebox b{font-weight:600}
 .statebox span{font-size:12px;color:var(--dp80)}
@@ -159,20 +173,19 @@ tr.dim .rname{color:var(--dp80)}
 /* preview */
 .pv{border:1px solid var(--dp10);border-radius:8px;padding:16px;background:var(--surface)}
 .pv-h{display:flex;gap:12px;align-items:flex-start}
-.badge{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex:none}
+.badge{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;flex:none}
 .badge.A{background:#8FCF63}.badge.B{background:#00A63E}.badge.C{background:#0064C8}.badge.D{background:var(--purple)}
 .pv-t{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pv-t .cd{font-size:10px;font-weight:500;background:var(--blue10);border-radius:4px;padding:3px 8px;color:var(--dp80);letter-spacing:.02em}
 .pv-m{font-size:12px;color:var(--dp80);margin-top:2px}
 .pv-s{font-size:13px;margin:12px 0}
 .pv-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
-.cap{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dp60);margin-bottom:6px}
-.pv ol{margin:0;padding-left:18px;font-size:12px;line-height:20px}
+.cap{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dp80);margin-bottom:8px}
+.pv ol{margin:0;padding-left:18px;font-size:12px;display:flex;flex-direction:column;gap:8px}
 .pv .cs{display:flex;flex-wrap:wrap;gap:6px}
 .pv .cs span{background:var(--blue10);border-radius:6px;padding:4px 8px;font-size:12px}
 /* dialog */
 .dlg{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(35,41,81,.4);padding:16px}
-.dlg>div{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--surface);border-radius:12px;padding:24px;box-shadow:0 12px 32px rgba(35,41,81,.2)}
+.dlg>div{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--surface);border-radius:12px;padding:24px;box-shadow:0 12px 32px rgba(0,0,0,.18);outline:0}
 .dlg h2{font-size:18px;line-height:24px;margin-bottom:8px}
 .dlg p{margin:0 0 12px;font-size:13px;color:var(--dp80)}
 .dlg ul{margin:0 0 16px;padding:12px 12px 12px 30px;background:var(--soft);border-radius:8px;font-size:13px;line-height:20px;display:flex;flex-direction:column;gap:6px}
@@ -196,12 +209,14 @@ tr.dim .rname{color:var(--dp80)}
 .rl .g+label.r{border-top:0}
 .rl label.r>.chip{justify-self:end}
 .rl label.r.na{cursor:not-allowed}
-.rl label.r.na .rname,.rl label.r.na .tr{color:var(--dp60)}
+.rl label.r.na .rx,.rl label.r.na .tr{opacity:.6}
 .rl input[type=checkbox]{width:16px;height:16px;accent-color:var(--purple);margin:0}
-.tr{font-size:12px;color:var(--dp80)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.filters .fld{padding:3px 10px 4px}
-.filters .fld select{font-size:13px;font-weight:500;min-width:110px}
+.tr{font-size:14px;color:var(--dp)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+.filters .fld select{font-size:14px;font-weight:500;text-overflow:ellipsis}
+.filters .fld:has(select:disabled){background:var(--soft)}
+.filters .fld:has(select:disabled) select{color:var(--dp60)}
+.count-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:-8px}
 .old{color:var(--dp60);text-decoration:line-through}
 .empty{padding:40px 16px;text-align:center;color:var(--dp80);font-size:13px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dp);color:#fff;border-radius:10px;padding:10px 16px;font-size:13px;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.18)}
@@ -308,6 +323,9 @@ const rule = code => S.G.find(r => r.code === code);
 const dflt = code => DEFAULTS.find(r => r.code === code);
 const absText = r => !r.abs ? '' : r.absKind === 'pp' ? `${+(r.abs * 100).toFixed(2)} pp` : r.absKind === 'cur' ? `$${r.abs}` : fN(r.abs);
 const trigger = r => r.strategy ? 'Strategy' : `${r.dir === 'down' ? '↓' : '↑'} ${r.rel} %${r.abs ? ` and ≥ ${absText(r)}` : ''}`;
+const trigH = r => r.strategy ? '<b>Strategy</b>' : `<b>${r.dir === 'down' ? '↓' : '↑'} ${r.rel} %</b>${r.abs ? ` <span class="sec2">and ≥ ${absText(r)}</span>` : ''}`;
+const clsChip = r => `<span class="chip ${r.cls === 'Degrading' ? 'red' : 'under'}">${r.cls}</span>`;
+const ruleCell = (r, extra = '') => `<div class="rc"><span class="badge ${r.phase}" title="${PHASES[r.phase]}">${r.phase}</span><div class="rx"><div class="rt">${esc(r.title)} <span class="code">${r.code}</span>${extra}</div><div class="meta">${esc(r.metric)} · ${PHASES[r.phase]}</div></div></div>`;
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fT = t => { const d = new Date(t); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
 const me = () => S.role === 'admin' ? 'Bohdan Pazych' : 'Olena Marchuk';
@@ -352,13 +370,13 @@ function viewGlobal() {
     <div class="sum"><b>${S.G.length}</b> rules · <b>${on}</b> enabled · <b>${chg}</b> changed from default</div></div>
   <div class="tabs" role="tablist"><button role="tab" aria-selected="${S.tab === 'rules'}" data-tab="rules">Rules</button><button role="tab" aria-selected="${S.tab === 'history'}" data-tab="history">Change history</button></div>`;
   if (S.tab === 'history') return h + auditTable(false);
-  h += `<div class="tw"><table><thead><tr><th>Rule</th><th>Metric</th><th>Trigger</th><th class="n">Min volume</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>Class</th><th>Owner</th><th class="n">Version</th><th class="n">Enabled</th></tr></thead><tbody>`;
+  h += `<div class="tw"><table><thead><tr><th>Rule</th><th>Trigger</th><th class="n">Min volume</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>Class</th><th>Owner</th><th class="n">Version</th><th class="n">Enabled</th></tr></thead><tbody>`;
   for (const [st, about] of STAGES) {
     const rs = S.G.filter(r => r.stage === st);
-    h += `<tr class="grp"><td colspan="10">${st}<span>${about}</span></td></tr>`;
+    h += `<tr class="grp"><td colspan="9">${st}<span>${about}</span></td></tr>`;
     for (const r of rs) { const c = diff(dflt(r.code), r).length;
-      h += `<tr class="row ${r.enabled ? '' : 'dim'}" data-edit="${r.code}" tabindex="0"><td><span class="code">${r.code}</span><span class="rname">${esc(r.title)}</span> ${c ? '<span class="chip blue">Edited</span>' : ''}</td>
-        <td>${esc(r.metric)}</td><td>${trigger(r)}</td><td class="n">${r.strategy ? '–' : fN(r.vol)}</td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${r.cls}</td><td>${esc(r.owner)}</td><td class="n">${r.ver}</td>
+      h += `<tr class="row ${r.enabled ? '' : 'dim'}" data-edit="${r.code}" tabindex="0"><td>${ruleCell(r, c ? ' <span class="chip blue">Edited</span>' : '')}</td>
+        <td>${trigH(r)}</td><td class="n">${r.strategy ? '–' : fN(r.vol)}</td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${clsChip(r)}</td><td>${esc(r.owner)}</td><td class="n">${r.ver}</td>
         <td><div class="cellsw"><span class="chip ${r.enabled ? 'on' : 'off'}">${r.enabled ? 'On' : 'Off'}</span><button class="sw" role="switch" aria-checked="${r.enabled}" aria-label="${r.enabled ? 'Disable' : 'Enable'} ${r.code}" data-gsw="${r.code}"></button></div></td></tr>`; }
   }
   return h + `</tbody></table></div><div class="note">${ic('info')}<span>Click a rule to change its values and the text AdOps sees in a finding. Every change is confirmed before it is saved and recorded in the change history.</span></div>`;
@@ -374,7 +392,7 @@ function drawerHTML() {
   const { code, d } = S.E, g = rule(code);
   const sel = (k, opts) => `<div class="f" data-f="${k}"><div class="fld"><div class="in"><label for="f-${k}">${LABEL[k]}</label><select id="f-${k}" data-k="${k}">${opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${d[k] === v ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select></div></div><span class="dflt" hidden></span>`;
   return `<div class="scrim" data-close></div><aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t">
-    <div class="dh"><div><span class="code">${code} · ${g.stage}</span><h2 id="dr-t">${esc(g.title)} <span class="chip ${g.enabled ? 'on' : 'off'}">${g.enabled ? 'On' : 'Off'}</span></h2></div><button class="xbtn" data-close aria-label="Close">${ic('x')}</button></div>
+    <div class="dh"><div class="rc"><span class="badge ${g.phase}">${g.phase}</span><div><p class="crumb" style="margin:0">Global settings / Deal Health Rules / ${g.stage}</p><h2 id="dr-t">${esc(g.title)} <span class="code">${code}</span> <span class="chip ${g.enabled ? 'on' : 'off'}">${g.enabled ? 'On' : 'Off'}</span></h2></div></div><button class="xbtn" data-close aria-label="Close">${ic('x')}</button></div>
     <div class="db">
       <section class="sec"><h3>Rule state</h3>
         <div class="statebox"><button class="sw" role="switch" aria-checked="${g.enabled}" data-gsw="${code}" aria-label="Enabled for the whole exchange"></button><div><b>${g.enabled ? 'Enabled for the whole exchange' : 'Disabled for the whole exchange'}</b><br><span>${g.enabled ? `Runs on every deal where it is switched on. ${g.open} open findings on ${g.deals} deals right now.` : 'Does not run on any deal and cannot be switched on per deal.'}</span></div></div>
@@ -417,7 +435,7 @@ function refreshDrawer() {
   $('dr-sum').textContent = bad ? `${bad} field${bad > 1 ? 's' : ''} to fix` : changes.length ? `${changes.length} unsaved change${changes.length > 1 ? 's' : ''}` : '';
   const sample = { observed: g.absKind === 'pp' ? '23.8%' : g.absKind === 'cur' ? '$4.10' : '148.0K', baseline: g.absKind === 'pp' ? '9.1%' : g.absKind === 'cur' ? '$6.30' : '262.0K', window: d.cad === 'Daily' ? 'the last 2 days' : `the last ${Number(d.dwell) || 3} hourly checks` };
   const sumText = esc(d.desc).replace(/\{(observed|baseline|window)\}/g, (m, k) => `<b>${sample[k]}</b>`);
-  $('pv').innerHTML = `<div class="pv-h"><span class="badge ${d.phase}">${d.phase}</span><div><div class="pv-t">${esc(d.title) || '<span style="color:var(--dp60)">Title</span>'} <span class="cd">${code}</span></div><div class="pv-m">${esc(g.metric)} · ${g.stage} · ${PHASES[d.phase]}</div></div></div>
+  $('pv').innerHTML = `<div class="pv-h"><span class="badge ${d.phase}">${d.phase}</span><div><div class="pv-t">${esc(d.title) || '<span style="color:var(--dp60)">Title</span>'} <span class="code">${code}</span></div><div class="pv-m">${esc(g.metric)} · ${g.stage} · ${PHASES[d.phase]}</div></div></div>
     <p class="pv-s">${sumText}</p><div class="pv-g"><div><div class="cap">Where to look</div><ol>${d.steps.filter(s => s.trim()).map(s => `<li>${esc(s)}</li>`).join('') || '<li style="color:var(--dp60)">No steps yet</li>'}</ol></div>
     <div><div class="cap">Likely causes</div><div class="cs">${d.causes.map(c => `<span>${esc(c)}</span>`).join('') || '<span style="background:none;color:var(--dp60);padding-left:0">None</span>'}</div><div class="cap" style="margin-top:12px">Owner</div><div style="font-size:12px">${esc(d.owner)}</div></div></div>`;
 }
@@ -426,9 +444,9 @@ const norm = d => { const o = clone(d); VF.forEach(f => o[f.k] = Number(o[f.k]))
 
 /* ---------- dialogs ---------- */
 let DLG = null;
-function dialog(o) { DLG = o; drawLayer(); setTimeout(() => document.querySelector('.dlg [data-ok]')?.focus(), 0); }
+function dialog(o) { DLG = o; drawLayer(); setTimeout(() => document.querySelector('.dlg>div')?.focus(), 0); }
 function dialogHTML() { const o = DLG; if (!o) return '';
-  return `<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dg-t"><div><h2 id="dg-t">${o.title}</h2>${o.body}<div class="act"><button class="btn" data-no>Cancel</button><button class="btn ${o.danger ? 'danger' : 'pri'}" data-ok>${o.ok}</button></div></div></div>`; }
+  return `<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dg-t"><div tabindex="-1"><h2 id="dg-t">${o.title}</h2>${o.body}<div class="act"><button class="btn" data-no>Cancel</button><button class="btn ${o.danger ? 'danger' : 'pri'}" data-ok>${o.ok}</button></div></div></div>`; }
 const diffTable = ch => `<table class="diff">${ch.map(c => `<tr><td>${c.label}</td><td>${c.edited ? '<b>Text edited</b>' : `<s>${esc(c.old)}</s> → <b>${esc(c.nw)}</b>`}</td></tr>`).join('')}</table>`;
 function consequences(ch, g) {
   const val = ch.some(c => c.value), txt = ch.some(c => !c.value), li = [];
@@ -438,11 +456,11 @@ function consequences(ch, g) {
 }
 function askSave() { const { code, d } = S.E, g = rule(code), nd = norm(d), ch = diff(g, nd);
   dialog({ title: `Save changes to ${code}?`, ok: 'Save changes', body: `<p>${ch.length} change${ch.length > 1 ? 's' : ''} for the whole exchange:</p>${diffTable(ch)}${consequences(ch, g)}`,
-    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Text edited' : c.nw)); Object.assign(g, nd, { enabled: g.enabled, open: g.open, deals: g.deals, ver: g.ver + 1 }); S.E = null; toast(`${code} saved. Changes apply from the next run.`); } }); }
+    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? '' : c.old, c.edited ? 'Text edited' : c.nw)); Object.assign(g, nd, { enabled: g.enabled, open: g.open, deals: g.deals, ver: g.ver + 1 }); S.E = null; toast(`${code} saved. Changes apply from the next run.`); } }); }
 function askReset() { const { code } = S.E, g = rule(code), df = dflt(code), ch = diff(g, df);
   if (!ch.length) { S.E.d = clone(g); drawLayer(); return; }
   dialog({ title: `Reset ${code} to default?`, ok: 'Reset to default', body: `<p>The seeded values come back for this rule. On / off is not changed.</p>${diffTable(ch)}${consequences(ch, g)}`,
-    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? 'Text' : c.old, c.edited ? 'Default text' : c.nw)); Object.assign(g, clone(df), { enabled: g.enabled, open: g.open, deals: g.deals, ver: g.ver + 1 }); if (S.E) S.E.d = clone(g); toast(`${code} reset to default.`); } }); }
+    yes() { ch.forEach(c => log('Global', code, c.label, c.edited ? '' : c.old, c.edited ? 'Default text restored' : c.nw)); Object.assign(g, clone(df), { enabled: g.enabled, open: g.open, deals: g.deals, ver: g.ver + 1 }); if (S.E) S.E.d = clone(g); toast(`${code} reset to default.`); } }); }
 function askGlobalSwitch(code) { const g = rule(code);
   if (g.enabled) dialog({ title: `Disable ${code} for every deal?`, danger: 1, ok: 'Disable rule', body: `<p>“${esc(g.title)}” stops running on all deals.</p><ul class="red"><li><b>${g.open} open finding${g.open === 1 ? '' : 's'} on ${g.deals} deal${g.deals === 1 ? '' : 's'} will close</b> with the reason RuleDisabled.</li><li>The status of those deals is recomputed right away, so some may leave Degrading.</li><li>Per-deal switches keep their position but show the rule as “Off globally” and cannot be changed.</li></ul>`,
     yes() { log('Global', code, 'Enabled', 'On', 'Off'); g.enabled = false; g.open = 0; g.deals = 0; delete S.dealOpen[code]; toast(`${code} disabled. Open findings closed as RuleDisabled.`); } });
@@ -467,8 +485,8 @@ function viewCreate() {
     <div style="display:flex;align-items:center;gap:8px"><span class="sum"><b>${will}</b> of ${S.G.length} will run</span><button class="btn text" data-call="1">Select all</button><button class="btn text" data-call="0">Clear all</button></div></div><div class="rl">`;
   for (const [st] of STAGES) { h += `<div class="g">${st}</div>`;
     for (const r of S.G.filter(x => x.stage === st)) h += r.enabled
-      ? `<label class="r"><input type="checkbox" data-cc="${r.code}" ${S.create[r.code] ? 'checked' : ''}><span><span class="rname">${esc(r.title)}</span><span class="code">${r.code}</span></span><span class="tr">${esc(r.metric)} ${trigger(r)}</span><span class="chip ${S.create[r.code] ? 'on' : 'off'}">${S.create[r.code] ? 'Will run' : 'Off for this deal'}</span></label>`
-      : `<label class="r na"><input type="checkbox" disabled aria-label="${r.code}, off globally"><span><span class="rname">${esc(r.title)}</span><span class="code">${r.code}</span><span class="why">Off globally, so it cannot be switched on here. It starts for this deal as soon as Admin enables it.</span></span><span class="tr">${esc(r.metric)} ${trigger(r)}</span><span class="chip lock">${ic('lock')} Off globally</span></label>`; }
+      ? `<label class="r"><input type="checkbox" data-cc="${r.code}" ${S.create[r.code] ? 'checked' : ''}><span class="rx"><span class="rt">${esc(r.title)} <span class="code">${r.code}</span></span><span class="meta">${esc(r.metric)} · ${PHASES[r.phase]}</span></span><span class="tr">${trigH(r)}</span><span class="chip ${S.create[r.code] ? 'on' : 'off'}">${S.create[r.code] ? 'Will run' : 'Off for this deal'}</span></label>`
+      : `<label class="r na"><input type="checkbox" disabled aria-label="${r.code}, off globally"><span><span class="rx"><span class="rt">${esc(r.title)} <span class="code">${r.code}</span></span><span class="meta">${esc(r.metric)} · ${PHASES[r.phase]}</span></span><span class="why">Off globally, so it cannot be switched on here. It starts for this deal as soon as Admin enables it.</span></span><span class="tr">${trigH(r)}</span><span class="chip lock">${ic('lock')} Off globally</span></label>`; }
   return h + `</div>${will === 0 ? `<div class="note warn">${ic('warn')}<span>No rule is selected. This deal will have no health monitoring.</span></div>` : ''}</section>
   <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn">Cancel</button><button class="btn pri" data-create>Create deal</button></div>`;
 }
@@ -479,34 +497,34 @@ function viewDeal() {
   const run = S.G.filter(r => r.enabled && S.deal[r.code]).length, offD = S.G.filter(r => r.enabled && !S.deal[r.code]).length, offG = S.G.filter(r => !r.enabled).length;
   let h = `<div class="head"><div><p class="crumb">Deals / ${DEALS[0]} / Settings</p><h1>Health rules</h1><p class="sub">Which checks run for this deal. A rule runs only when it is enabled globally and switched on here. You switch rules on or off; values are the same for every deal${S.role === 'admin' ? ' and are changed in Global settings' : ' and are set by Admin'}.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-hist>${ic('clock')} Change history</button>${S.role === 'admin' ? `<button class="btn" data-goto="global">${ic('edit')} Edit values in Global settings</button>` : ''}</div></div>
-  <div class="card-h"><div class="sum"><span class="chip on">${run} running</span> <span class="chip off">${offD} off for this deal</span> <span class="chip lock">${ic('lock')} ${offG} off globally</span></div>
+  <div class="card-h"><div class="chips"><span class="chip on">${run} running</span><span class="chip off">${offD} off for this deal</span><span class="chip lock">${ic('lock')} ${offG} off globally</span></div>
     <div style="display:flex;gap:4px"><button class="btn text" data-bulk="1">Turn all on</button><button class="btn text" data-bulk="0">Turn all off</button></div></div>
-  <div class="tw"><table><thead><tr><th>Rule</th><th>Trigger (global, read-only)</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>State for this deal</th><th class="n">On for this deal</th></tr></thead><tbody>`;
-  for (const [st] of STAGES) { h += `<tr class="grp"><td colspan="6">${st}</td></tr>`;
+  <div class="tw"><table class="dealt"><thead><tr><th>Rule</th><th>Trigger (global, read-only)</th><th class="n">Dwell / recovery</th><th>Cadence</th><th>Class</th><th>State for this deal</th><th class="n">On for this deal</th></tr></thead><tbody>`;
+  for (const [st] of STAGES) { h += `<tr class="grp"><td colspan="7">${st}</td></tr>`;
     for (const r of S.G.filter(x => x.stage === st)) { const on = S.deal[r.code], eff = r.enabled && on;
-      const state = !r.enabled ? `<span class="chip lock">${ic('lock')} Not running</span><span class="why">Disabled globally${dflt(r.code).enabled ? ' by Admin' : ': input data is not available yet'}. Cannot be switched on for one deal.</span>`
+      const state = !r.enabled ? `<span class="chip lock">${ic('lock')} Not running</span><span class="why">Disabled globally${dflt(r.code).enabled ? ' by Admin' : ', no input data yet'}</span>`
         : on ? `<span class="chip on">Running</span><span class="why">Enabled for this deal${S.dealOpen[r.code] ? ` · ${S.dealOpen[r.code]} open finding` : ''}</span>` : `<span class="chip off">Not running</span><span class="why">Disabled for this deal</span>`;
-      h += `<tr class="${eff ? '' : 'dim'}"><td><span class="code">${r.code}</span><span class="rname">${esc(r.title)}</span></td><td>${esc(r.metric)} ${trigger(r)}<span class="why">${r.strategy ? '' : `min volume ${fN(r.vol)} · `}${r.cls}</span></td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${state}</td>
+      h += `<tr class="${eff ? '' : 'dim'}"><td>${ruleCell(r)}</td><td>${trigH(r)}${r.strategy ? '' : `<span class="why">min volume ${fN(r.vol)}</span>`}</td><td class="n">${r.dwell} / ${r.rec}</td><td>${r.cad}</td><td>${clsChip(r)}</td><td>${state}</td>
         <td><div class="cellsw"><button class="sw" role="switch" aria-checked="${r.enabled && on}" ${r.enabled ? '' : 'disabled title="Disabled globally"'} aria-label="${r.code} for this deal" data-dsw="${r.code}"></button></div></td></tr>`; } }
   return h + `</tbody></table></div>`;
 }
 
 /* ---------- audit ---------- */
 function auditTable(forDeal) {
-  const f = S.af, opt = (k, list) => `<div class="fld"><div class="in"><label for="af-${k}">${list[0]}</label><select id="af-${k}" data-af="${k}">${list[1].map(([v, t]) => `<option value="${esc(v)}" ${f[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`;
+  const f = S.af, opt = (k, list, off) => `<div class="fld"><div class="in"><label for="af-${k}">${list[0]}</label><select id="af-${k}" data-af="${k}" ${off ? 'disabled' : ''}>${list[1].map(([v, t]) => `<option value="${esc(v)}" ${f[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`;
   let rows = S.audit.filter(a => (forDeal ? (a.scope === 'Global' ? f.scope !== 'deal' : a.deal === DEALS[0] && f.scope !== 'global') : (f.scope === 'all' || a.scope.toLowerCase() === f.scope) && (f.deal === 'all' || a.deal === f.deal))
     && (f.rule === 'all' || a.rule === f.rule) && (f.who === 'all' || a.who === f.who) && (f.field === 'all' || (f.field === 'state' ? a.field.startsWith('Enabled') : f.field === 'text' ? ['Title', 'Description template', 'Phase', 'Owner', 'Where to look', 'Likely causes'].includes(a.field) : !a.field.startsWith('Enabled') && !['Title', 'Description template', 'Phase', 'Owner', 'Where to look', 'Likely causes'].includes(a.field)))
     && (f.period === 'all' || NOW - a.t <= f.period * 86400e3));
   let h = `<div class="filters">${opt('scope', ['Scope', forDeal ? [['all', 'This deal + global'], ['deal', 'This deal only'], ['global', 'Global only']] : [['all', 'All'], ['global', 'Global'], ['deal', 'Per deal']]])}
-    ${opt('rule', ['Rule', [['all', 'All rules'], ...S.G.map(r => [r.code, r.code])]])}${forDeal ? '' : opt('deal', ['Deal', [['all', 'All deals'], ...DEALS.map(d => [d, d])]])}
+    ${opt('rule', ['Rule', [['all', 'All rules'], ...S.G.map(r => [r.code, r.code])]])}${forDeal ? '' : opt('deal', ['Deal', [['all', f.scope === 'global' ? 'Not used for global changes' : 'All deals'], ...DEALS.map(d => [d, d])]], f.scope === 'global')}
     ${opt('field', ['Change', [['all', 'Any change'], ['state', 'On / off'], ['value', 'Values'], ['text', 'AdOps text']]])}${opt('who', ['Changed by', [['all', 'Anyone'], ...USERS.map(u => [u, u])]])}${opt('period', ['Period', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['all', 'All time']]])}
-    <span class="sum" style="margin-left:auto"><b>${rows.length}</b> change${rows.length === 1 ? '' : 's'}</span></div>`;
+</div><div class="count-line"><span class="sum"><b>${rows.length}</b> change${rows.length === 1 ? '' : 's'}</span>${Object.entries(f).some(([k, v]) => v !== ({ period: '30' }[k] || 'all')) ? '<button class="btn text" data-afclear>Clear filters</button>' : ''}</div>`;
   if (!rows.length) return h + `<div class="empty">No changes match these filters.</div>`;
   h += `<div class="tw"><table style="min-width:820px"><thead><tr><th>When (UTC)</th><th>Changed by</th><th>Scope</th>${forDeal ? '' : '<th>Deal</th>'}<th>Rule</th><th>Field</th><th>Old → new</th></tr></thead><tbody>`;
-  for (const a of rows) h += `<tr><td style="white-space:nowrap">${fT(a.t)}</td><td>${esc(a.who)}</td><td><span class="chip ${a.scope === 'Global' ? 'blue' : ''}">${a.scope === 'Global' ? 'Global' : forDeal ? 'This deal' : 'Deal'}</span></td>${forDeal ? '' : `<td>${esc(a.deal) || '<span style="color:var(--dp60)">All deals</span>'}</td>`}<td><span class="code" style="color:var(--dp)">${a.rule}</span></td><td>${esc(a.field)}</td><td><span class="old">${esc(a.old)}</span> → <b style="font-weight:600">${esc(a.nw)}</b></td></tr>`;
+  for (const a of rows) h += `<tr><td style="white-space:nowrap">${fT(a.t)}</td><td>${esc(a.who)}</td><td><span class="chip ${a.scope === 'Global' ? 'blue' : ''}">${a.scope === 'Global' ? 'Global' : forDeal ? 'This deal' : 'Deal'}</span></td>${forDeal ? '' : `<td>${esc(a.deal) || '<span style="color:var(--dp60)">All deals</span>'}</td>`}<td><span class="code">${a.rule}</span></td><td>${esc(a.field)}</td><td>${a.old ? `<span class="old">${esc(a.old)}</span> → ` : ''}<b>${esc(a.nw)}</b></td></tr>`;
   return h + '</tbody></table></div>';
 }
-const histHTML = () => `<div class="scrim" data-close></div><aside class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="hs-t"><div class="dh"><div><span class="code">${DEALS[0]}</span><h2 id="hs-t">Rule change history</h2></div><button class="xbtn" data-close aria-label="Close">${ic('x')}</button></div>
+const histHTML = () => `<div class="scrim" data-close></div><aside class="drawer wide" role="dialog" aria-modal="true" aria-labelledby="hs-t"><div class="dh"><div><p class="crumb" style="margin:0">Deals / ${DEALS[0]} / Health rules</p><h2 id="hs-t">Change history</h2></div><button class="xbtn" data-close aria-label="Close">${ic('x')}</button></div>
   <div class="db"><div class="note">${ic('info')}<span>Shows this deal’s on / off changes together with global changes to the rules, because either can change the deal’s status.</span></div>${auditTable(true)}</div></aside>`;
 
 /* ---------- render ---------- */
@@ -543,6 +561,7 @@ document.addEventListener('click', e => {
   if ((b = c('[data-call]'))) { S.G.filter(r => r.enabled).forEach(r => S.create[r.code] = b.dataset.call === '1'); return render(); }
   if (c('[data-create]')) return toast('Prototype: the deal would be created with the selected rules.');
   if (c('[data-hist]')) { S.hist = true; S.af = { scope: 'all', rule: 'all', deal: 'all', who: 'all', field: 'all', period: '30' }; return drawLayer(); }
+  if (c('[data-afclear]')) { S.af = { scope: 'all', rule: 'all', deal: 'all', who: 'all', field: 'all', period: '30' }; return S.hist ? drawLayer() : render(); }
   if ((b = c('[data-goto]'))) { S.view = b.dataset.goto; S.tab = 'rules'; return render(); }
   if (c('[data-close]')) return closeDrawer();
   if (S.E) { const d = S.E.d;
@@ -561,7 +580,7 @@ document.addEventListener('input', e => { const t = e.target;
   if (S.E) { if (t.dataset.k) { S.E.d[t.dataset.k] = t.value; refreshDrawer(); } else if (t.dataset.step !== undefined) { S.E.d.steps[+t.dataset.step] = t.value; grow(); refreshDrawer(); } } });
 document.addEventListener('change', e => { const t = e.target;
   if (t.dataset.cc) { S.create[t.dataset.cc] = t.checked; render(); }
-  if (t.dataset.af) { S.af[t.dataset.af] = t.value; S.hist ? drawLayer() : render(); } });
+  if (t.dataset.af) { S.af[t.dataset.af] = t.value; if (S.af.scope === 'global') S.af.deal = 'all'; S.hist ? drawLayer() : render(); } });
 document.addEventListener('keydown', e => { const t = e.target;
   if (e.key === 'Escape') { if (DLG) { DLG = null; drawLayer(); } else if (S.E || S.hist) closeDrawer(); }
   if (e.key === 'Enter' && t.dataset && t.dataset.edit && !DLG) openEdit(t.dataset.edit);
