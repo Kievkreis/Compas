@@ -231,6 +231,46 @@ svg.shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .fnote{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:12px;color:var(--dp80)}
 .fnote .ic{margin-top:2px;color:var(--dp60)}
 
+/* supply filter: four linked levels, include or exclude on each */
+.sfb{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:-4px}
+.sfbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:center;text-align:left;height:46px;min-width:0;padding:0 8px 0 12px;border-radius:8px;border:1px solid var(--dp20);background:var(--surface);color:var(--dp80);white-space:nowrap;transition:background .15s,border-color .15s}
+.sfbtn:hover{background:var(--soft)}
+.sfbtn span{grid-column:1;align-self:end;font-size:11px;line-height:14px;overflow:hidden;text-overflow:ellipsis}
+.sfbtn b{grid-column:1;align-self:start;font-size:13px;line-height:18px;font-weight:500;color:var(--dp);overflow:hidden;text-overflow:ellipsis}
+.sfbtn .ic{grid-column:2;grid-row:1/3;width:12px;height:12px;color:var(--dp60);transition:transform .2s var(--ease)}
+.sfbtn[aria-expanded="true"]{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue10)}
+.sfbtn[aria-expanded="true"] .ic{transform:rotate(180deg)}
+.sfbtn.set{background:var(--blue10);border-color:var(--blue);color:var(--dp)}
+.sfbtn.set b{font-weight:600;color:var(--dp)}
+.sfbtn.set.ex b{color:var(--red)}
+.lnk{border:0;background:none;padding:4px 6px;border-radius:6px;font-size:12px;font-weight:600;color:var(--blue);white-space:nowrap}
+.lnk:hover{background:var(--blue10)}
+.sfsum{display:flex;gap:8px;align-items:flex-start;margin:-4px 0 0;font-size:12px;line-height:17px;color:var(--dp80);background:var(--blue10);border-radius:8px;padding:8px 12px}
+.sfsum .ic{margin-top:2px;color:var(--blue)}
+.sfsum b{font-weight:600;color:var(--dp)}
+.sfsum.none{background:var(--red10)}.sfsum.none .ic{color:var(--red)}
+.sfsum .lnk{margin:-4px -6px -4px auto}
+.sfsum.none .lnk{color:var(--red)}.sfsum.none .lnk:hover{background:#fff}
+.sfpop{position:absolute;top:52px;z-index:20;width:380px;max-width:100%;background:var(--surface);border:1px solid var(--dp20);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(35,41,81,.14);color:var(--dp)}
+.sfp-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sfp-h b{font-size:14px;font-weight:700}
+.sfpop .in{width:100%;font-size:13px}
+.sfp-c{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dp60);padding:0 8px 0 4px}
+.sfl{max-height:268px;overflow:auto;margin:0 -8px;padding:0 4px;display:flex;flex-direction:column}
+.sfg{position:sticky;top:0;z-index:1;background:var(--surface);padding:8px 4px 4px;font-size:11px;line-height:14px;color:var(--dp60)}
+.sfo{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px 6px 4px;border-radius:8px;cursor:pointer;font-size:13px;line-height:17px}
+.sfo:hover{background:var(--soft)}
+.sfo input{width:16px;height:16px;margin:0;accent-color:var(--dp);cursor:pointer}
+.sfpop.ex .sfo input{accent-color:var(--red)}
+.sfo small{display:block;font-size:11px;line-height:14px;color:var(--dp60);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfo .sn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sfpop.ex .sfo input:checked+.sn{text-decoration:line-through;color:var(--dp60)}
+.sfo .ss{font-size:12px;color:var(--dp80)}
+.sfo.all{font-weight:600;border-bottom:1px solid var(--dp10);border-radius:8px 8px 0 0;padding-bottom:8px;margin-bottom:2px}
+.sfp-f{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--dp10);font-size:12px;color:var(--dp80)}
+.sfp-f span{margin-right:auto}
+.sfp-f .btn{height:30px}
+
 /* reasons */
 .why{background:var(--bg);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
 .why-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
@@ -291,6 +331,7 @@ svg.shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   .donut-c b{font-size:18px}
 }
 @container (max-width:560px){
+  .sfb{grid-template-columns:repeat(2,minmax(0,1fr))}
   .why-b{grid-template-columns:1fr;gap:16px}
   .dn{flex-direction:row;align-items:center;gap:16px}
   .donut{margin:0;flex:none}
@@ -340,6 +381,7 @@ svg.shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
   <symbol id="i-high" viewBox="0 0 24 24"><path d="M8.300 3h7.400L21 8.300v7.400L15.700 21H8.300L3 15.700V8.300z"/><path d="M12 8v5M12 16h.01"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4zM12 10v4M12 17h.01"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
@@ -405,6 +447,17 @@ svg.shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
           <h2>Supply funnel</h2>
         </div>
         <p class="about" id="about-sup">Ad requests on the deal's ad units, through the initial validation and the policy, consent and IVT checks, to valid opportunities for demand. Then the impressions that reached deal matching for this deal and passed it.</p>
+        <div class="sfb" id="sfb" role="group" aria-label="Supply filter">
+          <div class="sfpop" id="sf-pop" hidden role="dialog">
+            <div class="sfp-h"><b id="sf-t"></b><div class="seg" id="sf-mode" role="group" aria-label="Filter mode"><button data-m="in">Include</button><button data-m="ex">Exclude</button></div></div>
+            <p class="hint" id="sf-hint"></p>
+            <input class="in" id="sf-q" type="search" autocomplete="off">
+            <div class="sfp-c"><span id="sf-shown"></span><span data-tt="Share of ad requests|Part of the deal's ad requests that comes|from this item in the selected period.">Share of ad requests</span></div>
+            <div class="sfl" id="sf-list"></div>
+            <div class="sfp-f"><span id="sf-cnt"></span><button class="lnk" id="sf-lclear">Clear</button><button class="btn primary" id="sf-done">Done</button></div>
+          </div>
+        </div>
+        <p class="sfsum" id="sf-sum" hidden></p>
         <div class="kp" id="kp-sup"></div>
         <div class="fn sup" id="fn-sup"></div>
         <p class="fnote"><svg class="ic"><use href="#i-info"/></svg>Phase A counts belong to the deal's ad units and are shared with every other deal on them. Do not add them up across deals.</p>
@@ -418,6 +471,7 @@ svg.shape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
         </div>
         <p class="about" id="about-dem">Starts where the supply funnel ends: impressions that passed deal matching. Then the bid requests sent to the deal's DSPs, their bid responses, HX auction wins and rendered impressions.</p>
         <p class="dspnote" id="dspnote" hidden><svg class="ic"><use href="#i-info"/></svg><span>Showing <b>OZ Internal Bidder DSP</b> only. It is the only DSP on this deal, so the numbers are the same as for All DSPs.</span></p>
+        <p class="dspnote" id="supnote" hidden></p>
         <div class="kp" id="kp-dem"></div>
         <div class="fn dem" id="fn-dem"></div>
         <p class="fnote"><svg class="ic"><use href="#i-info"/></svg>Phase C counts are per DSP: an impression sent to several DSPs is one bid request for each of them.</p>
@@ -504,6 +558,78 @@ function reasons(key, drop, salt) {
   return out;
 }
 
+/* ---------- supply hierarchy of the deal: partner > publisher > channel > ad unit (sample) ---------- */
+const SUPPLY = [
+  ['Northwind Health Media', [
+    ['Northwind Publishing', [
+      ['Daily Health Journal', 'Website', 'dailyhealthjournal.example', [['Homepage Leaderboard', 'Banner'], ['Article Inline', 'Banner'], ['Article Sidebar', 'Banner'], ['Article Pre-roll', 'Video']]],
+      ['Daily Health Journal App', 'App', 'com.example.dhj', [['App Feed Banner', 'Banner'], ['App Interstitial Video', 'Video']]],
+      ['Wellness Weekly', 'Website', 'wellnessweekly.example', [['Top Banner', 'Banner'], ['In-article Video', 'Video'], ['Footer Banner', 'Banner']]]]],
+    ['CarePulse Digital', [
+      ['CarePulse', 'Website', 'carepulse.example', [['Header Banner', 'Banner'], ['Sidebar MPU', 'Banner'], ['Outstream Video', 'Video']]],
+      ['CarePulse Mobile', 'App', 'com.example.carepulse', [['Feed Banner', 'Banner'], ['Rewarded Video', 'Video']]]]],
+    ['Rx Reader', [
+      ['Rx Reader', 'Website', 'rxreader.example', [['Leaderboard', 'Banner'], ['Drug Page MPU', 'Banner'], ['Drug Page Video', 'Video']]]]]]],
+  ['MedAxis Supply', [
+    ['Clinical Brief', [
+      ['Clinical Brief', 'Website', 'clinicalbrief.example', [['News Leaderboard', 'Banner'], ['News Inline', 'Banner'], ['News Pre-roll', 'Video']]],
+      ['Clinical Brief CME', 'Website', 'cme.clinicalbrief.example', [['Course Banner', 'Banner'], ['Course Video', 'Video']]]]],
+    ['PhysicianLine', [
+      ['PhysicianLine', 'Website', 'physicianline.example', [['Top Banner', 'Banner'], ['Case Study MPU', 'Banner'], ['Case Study Video', 'Video']]],
+      ['PhysicianLine App', 'App', 'com.example.physicianline', [['Feed Banner', 'Banner'], ['Feed Video', 'Video']]]]]]],
+  ['HX Direct', [
+    ['PatientFirst Network', [
+      ['PatientFirst', 'Website', 'patientfirst.example', [['Header Banner', 'Banner'], ['Condition Page MPU', 'Banner'], ['Condition Page Video', 'Video']]],
+      ['PatientFirst Forum', 'Website', 'forum.patientfirst.example', [['Thread Banner', 'Banner'], ['Thread Footer', 'Banner']]]]],
+    ['Senior Living Guide', [
+      ['Senior Living Guide', 'Website', 'seniorlivingguide.example', [['Leaderboard', 'Banner'], ['Guide Inline', 'Banner'], ['Guide Video', 'Video']]]]]]]
+];
+const SL = [
+  { k: 'sp', one: 'Supply partner', many: 'supply partners' },
+  { k: 'pub', one: 'Publisher', many: 'publishers' },
+  { k: 'ch', one: 'Channel', many: 'distribution channels', full: 'Distribution channel' },
+  { k: 'au', one: 'Ad unit', many: 'ad units' }
+];
+const E = { sp: [], pub: [], ch: [], au: [] };
+SUPPLY.forEach(([spN, pubs]) => {
+  const sp = E.sp.length; E.sp.push({ id: sp, name: spN });
+  pubs.forEach(([pubN, chs]) => {
+    const pub = E.pub.length; E.pub.push({ id: pub, name: pubN, sp, path: spN });
+    chs.forEach(([chN, type, dom, aus]) => {
+      const ch = E.ch.length; E.ch.push({ id: ch, name: chN, sub: `${type} · ${dom}`, sp, pub, path: `${spN} › ${pubN}` });
+      aus.forEach(([auN, fmt]) => {
+        const i = E.au.length, video = fmt === 'Video';
+        /* each ad unit: its share of ad requests and its own rates around the deal average */
+        const q = [0.3 + 1.6 * rnd(i * 3 + 1), 0.3 + 1.6 * rnd(i * 3 + 2), 1, (ch === 3 ? 0.42 : 0.78 + 0.5 * rnd(i * 5 + 4)), 0.8 + 0.4 * rnd(i * 7 + 3), 0.95 + 0.08 * rnd(i * 11 + 5), 1, (video ? 0.55 : 0.8) + 0.6 * rnd(i * 13 + 6)];
+        E.au.push({ id: i, name: auN, sub: fmt, sp, pub, ch, path: `${pubN} › ${chN}`, w: (video ? 0.5 : 1) * (0.35 + 2.6 * rnd(i * 17 + 8) ** 2), q });
+      });
+    });
+  });
+});
+{ const tot = E.au.reduce((a, u) => a + u.w, 0); E.au.forEach(u => u.w /= tot); }
+['sp', 'pub', 'ch'].forEach(k => E[k].forEach(x => x.w = E.au.filter(u => u[k] === x.id).reduce((a, u) => a + u.w, 0)));
+const UP = { sp: [], pub: ['sp'], ch: ['sp', 'pub'], au: ['sp', 'pub', 'ch'] };
+/* filter state: on each level a mode (include / exclude) and the ticked ids; nothing ticked = no filter on that level */
+const SF = { sp: { m: 'in', ids: new Set() }, pub: { m: 'in', ids: new Set() }, ch: { m: 'in', ids: new Set() }, au: { m: 'in', ids: new Set() }, open: null, q: '' };
+const sfPass = (k, id) => { const f = SF[k]; return !f.ids.size || (f.m === 'in') === f.ids.has(id); };
+const sfOpts = k => E[k].filter(x => UP[k].every(u => sfPass(u, x[u])));          // what the higher levels leave to choose from
+const sfUnits = () => sfOpts('au').filter(u => sfPass('au', u.id));
+const sfActive = () => SL.some(l => SF[l.k].ids.size);
+function sfPrune() { SL.forEach(l => { const ok = new Set(sfOpts(l.k).map(x => x.id)); [...SF[l.k].ids].forEach(id => ok.has(id) || SF[l.k].ids.delete(id)); }); }
+function sfApply(v) {                                // stage counts for the chosen ad units only
+  if (!sfActive()) return v;
+  const out = Array(9).fill(0);
+  sfUnits().forEach(u => {
+    let x = v[0] * u.w; out[0] += x;
+    for (let t = 0; t < 8; t++) {
+      const R = v[t] ? v[t + 1] / v[t] : 0;
+      const r = t < 2 ? 1 - (1 - R) * u.q[t] : (t === 2 || t === 6) ? R : Math.min(.98, R * u.q[t]);
+      x *= Math.max(0, Math.min(1, r)); out[t + 1] += x;
+    }
+  });
+  return out.map(Math.round);
+}
+
 /* ---------- formatting ---------- */
 const fN = n => n.toLocaleString('en-US');
 const fP = x => (x * 100).toFixed(1) + '%';
@@ -516,12 +642,12 @@ const $ = id => document.getElementById(id);
 
 function model() {
   const a = S.end + S.len, b = S.end;
-  const cur = sums(a, b, S.age);
+  const cur = sums(a, b, S.age); cur.v = sfApply(cur.v);
   const prevStart = a + S.len;
   const prevHours = Math.max(0, Math.min(prevStart, S.age) - a);
   const canCmp = prevHours > 0;
   const on = S.cmp && canCmp;
-  const prev = on ? sums(prevStart, a, S.age) : null;
+  const prev = on ? sums(prevStart, a, S.age) : null; if (prev) prev.v = sfApply(prev.v);
   const partial = on && prevHours < S.len;
   return { a, b, cur, prev, prevStart, prevHours, canCmp, on, partial };
 }
@@ -800,6 +926,86 @@ document.addEventListener('mousemove', e => {
   el.addEventListener('mouseout', e => { if (e.target.closest('[data-shared]')) document.querySelectorAll('[data-shared]').forEach(n => n.classList.remove('peer')); });
 });
 
+/* ---------- supply filter UI ---------- */
+{ const bar = $('sfb'), pop = $('sf-pop');
+  SL.forEach(l => { const b = document.createElement('button'); b.className = 'sfbtn'; b.dataset.k = l.k; b.setAttribute('aria-haspopup', 'dialog'); bar.insertBefore(b, pop); }); }
+const SFTT = { sp: 'Supply partner|Top level of the deal\'s supply.|Choosing here narrows publishers, channels and ad units.', pub: 'Publisher|Belongs to one supply partner.|Choosing here narrows channels and ad units.', ch: 'Distribution channel|A website or an app of one publisher.|Choosing here narrows ad units.', au: 'Ad unit|Lowest level: belongs to one distribution channel.' };
+const sfLevel = k => SL.find(l => l.k === k);
+function drawSF() {
+  const all = E.au.length, us = sfUnits(), act = sfActive();
+  document.querySelectorAll('.sfbtn').forEach(b => {
+    const k = b.dataset.k, f = SF[k], n = f.ids.size, opts = sfOpts(k);
+    const one = n === 1 ? E[k][[...f.ids][0]].name : '';
+    const val = !n ? `All (${opts.length})` : f.m === 'in' ? (one || `${n} selected`) : (one ? `all except ${one}` : `all except ${n}`);
+    b.className = `sfbtn${n ? ' set' : ''}${n && f.m === 'ex' ? ' ex' : ''}`;
+    b.setAttribute('aria-expanded', SF.open === k);
+    if (SF.open) delete b.dataset.tt; else b.dataset.tt = SFTT[k];
+    b.innerHTML = `<span>${sfLevel(k).one}</span><b>${val}</b><svg class="ic"><use href="#i-chev"/></svg>`;
+  });
+  const sum = $('sf-sum'), sn = $('supnote'); sum.hidden = sn.hidden = !act;
+  if (act) {
+    const share = us.reduce((a, u) => a + u.w, 0);
+    const parts = SL.filter(l => SF[l.k].ids.size).map(l => { const f = SF[l.k], n = f.ids.size; return `${f.m === 'in' ? '' : 'all except '}${n} ${n === 1 ? l.one.toLowerCase() : l.many.replace('distribution ', '')}`; }).join(', ');
+    sum.className = 'sfsum' + (us.length ? '' : ' none');
+    sum.innerHTML = us.length
+      ? `<svg class="ic"><use href="#i-filter"/></svg><span>Showing <b>${us.length} of ${all} ad units</b> on this deal (${parts}). They bring about <b>${fP(share)}</b> of the deal's ad requests.</span><button class="lnk" data-sfclear>Clear filter</button>`
+      : `<svg class="ic"><use href="#i-warn"/></svg><span><b>No ad units match this filter.</b> Everything on a level is excluded. Untick some items or clear the filter.</span><button class="lnk" data-sfclear>Clear filter</button>`;
+    sn.innerHTML = `<svg class="ic"><use href="#i-filter"/></svg><span>Supply filter is on: <b>${us.length} of ${all} ad units</b>. The demand funnel starts from the impressions of these ad units only.</span>`;
+  }
+}
+function drawSFList(keep) {
+  const k = SF.open; if (!k) return;
+  const l = sfLevel(k), f = SF[k], opts = sfOpts(k), q = SF.q.trim().toLowerCase(), list = $('sf-list'), top = list.scrollTop;
+  const shown = opts.filter(x => !q || `${x.name} ${x.sub || ''} ${x.path || ''}`.toLowerCase().includes(q));
+  const narrowed = opts.length < E[k].length;
+  $('sf-pop').classList.toggle('ex', f.m === 'ex');
+  $('sf-t').textContent = l.full || l.one;
+  document.querySelectorAll('#sf-mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === f.m));
+  $('sf-hint').innerHTML = (f.m === 'in' ? `Show only the ticked ${l.many}.` : `Show everything except the ticked ${l.many}.`) + (narrowed ? ` <b>${opts.length} of ${E[k].length}</b> are listed: the rest is left out by the levels above.` : '');
+  $('sf-q').placeholder = `Search ${l.many}`;
+  $('sf-shown').textContent = q ? `${shown.length} of ${opts.length} match` : `${opts.length} ${opts.length === 1 ? l.one.toLowerCase() : l.many}`;
+  let h = '', path = null;
+  if (shown.length > 1) h += `<label class="sfo all"><input type="checkbox" id="sf-all" ${shown.every(x => f.ids.has(x.id)) ? 'checked' : ''}><span class="sn">${q ? `All ${shown.length} found` : `All ${shown.length}`}</span><span></span></label>`;
+  shown.forEach(x => {
+    if (x.path && x.path !== path) { path = x.path; h += `<div class="sfg">${path}</div>`; }
+    h += `<label class="sfo"><input type="checkbox" data-id="${x.id}" ${f.ids.has(x.id) ? 'checked' : ''}><span class="sn">${x.name}${x.sub ? `<small>${x.sub}</small>` : ''}</span><span class="ss num">${fP(x.w)}</span></label>`;
+  });
+  list.innerHTML = h || `<p class="empty" style="padding:16px 8px;font-size:13px">Nothing found for “${SF.q}”.</p>`;
+  if (keep) list.scrollTop = top;
+  const n = f.ids.size;
+  $('sf-cnt').textContent = n ? `${n} ${f.m === 'in' ? 'included' : 'excluded'}` : 'Nothing ticked: all are shown';
+  $('sf-lclear').hidden = !n;
+}
+function sfOpen(k) {
+  SF.open = k; SF.q = ''; $('sf-q').value = '';
+  const pop = $('sf-pop'), bar = $('sfb'), b = bar.querySelector(`.sfbtn[data-k="${k}"]`);
+  pop.hidden = false; drawSF(); drawSFList();
+  const left = b.offsetLeft, room = bar.clientWidth - pop.offsetWidth;
+  pop.style.left = Math.max(0, Math.min(left, room)) + 'px'; pop.style.top = (b.offsetTop + b.offsetHeight + 6) + 'px'; tip.hidden = true;
+  $('sf-q').focus();
+}
+function sfClose(focus) { const k = SF.open; if (!k) return; SF.open = null; $('sf-pop').hidden = true; drawSF(); if (focus) $('sfb').querySelector(`.sfbtn[data-k="${k}"]`).focus(); }
+function sfChanged(focusId) {
+  sfPrune(); S.auto = { sup: true, dem: true }; render(); drawSFList(true);
+  if (focusId != null) $('sf-list').querySelector(focusId === 'all' ? '#sf-all' : `input[data-id="${focusId}"]`)?.focus();
+}
+$('sfb').addEventListener('click', e => {
+  const b = e.target.closest('.sfbtn'); if (b) { SF.open === b.dataset.k ? sfClose() : sfOpen(b.dataset.k); return; }
+  const m = e.target.closest('#sf-mode button'); if (m) { SF[SF.open].m = m.dataset.m; sfChanged(); return; }
+  if (e.target.closest('#sf-lclear')) { SF[SF.open].ids.clear(); sfChanged(); return; }
+  if (e.target.closest('#sf-done')) sfClose(true);
+});
+$('sf-list').addEventListener('change', e => {
+  const f = SF[SF.open], c = e.target;
+  if (c.id === 'sf-all') { $('sf-list').querySelectorAll('input[data-id]').forEach(x => c.checked ? f.ids.add(+x.dataset.id) : f.ids.delete(+x.dataset.id)); sfChanged('all'); return; }
+  c.checked ? f.ids.add(+c.dataset.id) : f.ids.delete(+c.dataset.id); sfChanged(c.dataset.id);
+});
+$('sf-q').addEventListener('input', e => { SF.q = e.target.value; drawSFList(); });
+$('sf-pop').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); sfClose(true); } });
+const sfClearAll = () => { SL.forEach(l => { SF[l.k].ids.clear(); SF[l.k].m = 'in'; }); sfClose(); S.auto = { sup: true, dem: true }; render(); };
+document.addEventListener('click', e => { if (e.target.closest('[data-sfclear]')) sfClearAll(); });
+document.addEventListener('mousedown', e => { if (SF.open && !e.target.closest('#sf-pop') && !e.target.closest('.sfbtn')) sfClose(); });
+
 /* ---------- small controls ---------- */
 document.addEventListener('click', e => { const b = e.target.closest('.why-t'); if (!b) return; S.why[b.dataset.why] = !S.why[b.dataset.why]; render(); document.querySelector(`.why-t[data-why="${b.dataset.why}"]`)?.focus(); });
 document.querySelectorAll('.ibtn[aria-controls]').forEach(b => b.addEventListener('click', () => {
@@ -829,7 +1035,7 @@ function render() {
   const m = model();
   if (SCN[S.scn]) m.cur = { ...m.cur, v: scenario(m.cur.v) };
   document.querySelectorAll('#scn button').forEach(x => x.setAttribute('aria-pressed', x.dataset.scn === (S.scn || 'data')));
-  drawPresets(); drawBand(m); drawFunnel('sup', m); drawFunnel('dem', m);
+  drawPresets(); drawBand(m); drawSF(); drawFunnel('sup', m); drawFunnel('dem', m);
 }
 render();
 </script>
